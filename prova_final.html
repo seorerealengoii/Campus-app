@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Controle de Salas — Prova Final</title>
+  <title>Controle de Salas — Prova Final & Recuperação</title>
   <meta name="theme-color" content="#f1f5f9">
   <style>
     :root {
@@ -18,6 +18,9 @@
       --emerald-text: #166534;
       --amber-bg: #fef3c7;
       --amber-text: #92400e;
+      --indigo-bg: #e0e7ff;
+      --indigo-text: #3730a3;
+      --indigo-border: #4f46e5;
       --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
 
@@ -38,8 +41,8 @@
       max-width: 640px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      padding-bottom: 32px;
+      gap: 14px;
+      padding-bottom: 36px;
     }
 
     header {
@@ -96,7 +99,6 @@
       letter-spacing: 0.03em;
     }
 
-    /* BOTÕES RÁPIDOS DE TEMPO */
     .tempos-bar {
       display: grid;
       grid-template-columns: repeat(8, 1fr);
@@ -159,6 +161,34 @@
     .btn-clear.visible { display: block; }
     .btn-clear:hover { color: var(--brand-blue); border-color: var(--brand-blue); }
 
+    /* CABEÇALHO DE SEÇÃO */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2px 4px;
+    }
+
+    .section-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .section-count {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
     /* LISTA DE SALAS */
     .rooms-list {
       display: flex;
@@ -182,6 +212,10 @@
       border-left-color: #8b5cf6;
     }
 
+    .room-card.card-matematica {
+      border-left-color: var(--indigo-border);
+    }
+
     .room-top {
       display: flex;
       justify-content: space-between;
@@ -203,6 +237,11 @@
       font-size: 0.78rem;
       font-weight: 800;
       white-space: nowrap;
+    }
+
+    .prof-pill.mat-pill {
+      background: var(--indigo-bg);
+      color: var(--indigo-text);
     }
 
     .info-row {
@@ -251,10 +290,10 @@
       background: var(--card-bg);
       border: 1px dashed var(--border-color);
       border-radius: 15px;
-      padding: 28px 16px;
+      padding: 22px 16px;
       text-align: center;
       color: var(--text-muted);
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 600;
     }
 
@@ -271,11 +310,11 @@
       <div class="brand">
         <div class="brand-icon">📝</div>
         <div class="brand-text">
-          <h1>Aulas • Prova Final</h1>
+          <h1>Aulas • Prova Final & Recuperação</h1>
           <p>Controle de Salas, Turmas & Tempos</p>
         </div>
       </div>
-      <div class="count-badge" id="contador">8 ensalamentos</div>
+      <div class="count-badge" id="contador">14 salas</div>
     </header>
 
     <!-- FILTROS -->
@@ -296,9 +335,9 @@
 
       <div class="select-grid">
         <div>
-          <label class="filter-label" for="filtroTurma">Filtrar por Turma</label>
+          <label class="filter-label" for="filtroTurma">Filtrar por Turma / Série</label>
           <select id="filtroTurma" class="clean-select" onchange="aplicarFiltros()">
-            <option value="">Todas as turmas</option>
+            <option value="">Todas as turmas / séries</option>
           </select>
         </div>
 
@@ -315,8 +354,23 @@
       </button>
     </section>
 
-    <!-- CARDS -->
-    <main class="rooms-list" id="listaSalas"></main>
+    <!-- SEÇÃO 1: PROVA FINAL (COMO ESTAVA) -->
+    <section class="section-block" id="secaoProvaFinal">
+      <div class="section-header">
+        <span class="section-title">📘 Aulas • Prova Final (Bloco B & Português)</span>
+        <span class="section-count" id="countProvaFinal"></span>
+      </div>
+      <div class="rooms-list" id="listaSalas"></div>
+    </section>
+
+    <!-- SEÇÃO 2: RECUPERAÇÃO DE MATEMÁTICA (CARDS EMBAIXO) -->
+    <section class="section-block" id="secaoMatematica">
+      <div class="section-header">
+        <span class="section-title">📐 Recuperação de Matemática (Bloco A)</span>
+        <span class="section-count" id="countMatematica"></span>
+      </div>
+      <div class="rooms-list" id="listaMatematica"></div>
+    </section>
   </div>
 
   <script>
@@ -372,24 +426,79 @@
       }
     ];
 
+    const DADOS_RECUPERACAO_MATEMATICA = [
+      {
+        sala: "Salas 4 e 5 – Bloco A",
+        etapa: "Ensino Médio",
+        tempos: ["T1", "T2", "T3"],
+        turmas: ["1ª Série EM"]
+      },
+      {
+        sala: "Salas 10 e 11 – Bloco A",
+        etapa: "Ensino Médio",
+        tempos: ["T1", "T2", "T3"],
+        turmas: ["2ª Série EM"]
+      },
+      {
+        sala: "Sala 4 – Bloco A",
+        etapa: "Ensino Fundamental",
+        tempos: ["T4", "T5", "T6", "T7"],
+        turmas: ["6º Ano"]
+      },
+      {
+        sala: "Sala 5 – Bloco A",
+        etapa: "Ensino Fundamental",
+        tempos: ["T4", "T5", "T6", "T7"],
+        turmas: ["7º Ano"]
+      },
+      {
+        sala: "Sala 10 – Bloco A",
+        etapa: "Ensino Fundamental",
+        tempos: ["T4", "T5", "T6", "T7"],
+        turmas: ["8º Ano"]
+      },
+      {
+        sala: "Sala 11 – Bloco A",
+        etapa: "Ensino Fundamental",
+        tempos: ["T4", "T5", "T6", "T7"],
+        turmas: ["9º Ano"]
+      }
+    ];
+
     let tempoSelecionado = "";
 
     function popularSelects() {
       const selTurma = document.getElementById("filtroTurma");
       const selProf = document.getElementById("filtroProfessor");
 
-      const turmasUnicas = [...new Set(DADOS_PROVA_FINAL.flatMap(item => item.turmas))]
+      const grupoPF = document.createElement("optgroup");
+      grupoPF.label = "Turmas — Prova Final";
+
+      const turmasPF = [...new Set(DADOS_PROVA_FINAL.flatMap(item => item.turmas))]
         .sort((a, b) => a.localeCompare(b, "pt-BR", { numeric: true }));
 
-      const profsUnicos = [...new Set(DADOS_PROVA_FINAL.map(item => item.professor))]
-        .sort((a, b) => a.localeCompare(b, "pt-BR"));
-
-      turmasUnicas.forEach(turma => {
+      turmasPF.forEach(turma => {
         const opt = document.createElement("option");
         opt.value = turma;
         opt.textContent = `Turma ${turma}`;
-        selTurma.appendChild(opt);
+        grupoPF.appendChild(opt);
       });
+      selTurma.appendChild(grupoPF);
+
+      const grupoMat = document.createElement("optgroup");
+      grupoMat.label = "Séries — Recuperação de Matemática";
+
+      const seriesMat = [...new Set(DADOS_RECUPERACAO_MATEMATICA.flatMap(item => item.turmas))];
+      seriesMat.forEach(serie => {
+        const opt = document.createElement("option");
+        opt.value = serie;
+        opt.textContent = serie;
+        grupoMat.appendChild(opt);
+      });
+      selTurma.appendChild(grupoMat);
+
+      const profsUnicos = [...new Set(DADOS_PROVA_FINAL.map(item => item.professor))]
+        .sort((a, b) => a.localeCompare(b, "pt-BR"));
 
       profsUnicos.forEach(prof => {
         const opt = document.createElement("option");
@@ -424,61 +533,111 @@
       const temFiltroAtivo = Boolean(tempoSelecionado || turmaFiltro || profFiltro);
       document.getElementById("btnLimpar").classList.toggle("visible", temFiltroAtivo);
 
-      const filtrados = DADOS_PROVA_FINAL.filter(item => {
+      const filtradosPF = DADOS_PROVA_FINAL.filter(item => {
         const matchTempo = !tempoSelecionado || item.tempos.includes(tempoSelecionado);
         const matchTurma = !turmaFiltro || item.turmas.includes(turmaFiltro);
         const matchProf = !profFiltro || item.professor === profFiltro;
         return matchTempo && matchTurma && matchProf;
       });
 
-      renderizar(filtrados, turmaFiltro);
+      const filtradosMat = DADOS_RECUPERACAO_MATEMATICA.filter(item => {
+        if (profFiltro) return false;
+        const matchTempo = !tempoSelecionado || item.tempos.includes(tempoSelecionado);
+        const matchTurma = !turmaFiltro || item.turmas.includes(turmaFiltro);
+        return matchTempo && matchTurma;
+      });
+
+      renderizar(filtradosPF, filtradosMat, turmaFiltro);
     }
 
-    function renderizar(lista, turmaFiltro) {
-      const container = document.getElementById("listaSalas");
+    function renderizar(listaPF, listaMat, turmaFiltro) {
+      const containerPF = document.getElementById("listaSalas");
+      const containerMat = document.getElementById("listaMatematica");
       const contador = document.getElementById("contador");
 
-      contador.textContent = `${lista.length} ${lista.length === 1 ? "sala encontrada" : "salas"}`;
+      const total = listaPF.length + listaMat.length;
+      contador.textContent = `${total} ${total === 1 ? "sala" : "salas"}`;
 
-      if (lista.length === 0) {
-        container.innerHTML = `
+      document.getElementById("countProvaFinal").textContent = `${listaPF.length} ${listaPF.length === 1 ? "sala" : "salas"}`;
+      document.getElementById("countMatematica").textContent = `${listaMat.length} ${listaMat.length === 1 ? "sala" : "salas"}`;
+
+      if (listaPF.length === 0) {
+        containerPF.innerHTML = `
           <div class="empty-state">
-            Nenhuma aula de Prova Final encontrada para essa combinação de filtros.
+            Nenhuma sala de Prova Final encontrada para este filtro.
           </div>
         `;
-        return;
+      } else {
+        containerPF.innerHTML = listaPF.map(item => {
+          const turmasHtml = item.turmas.map(t => {
+            const destaque = turmaFiltro === t ? "highlight" : "";
+            return `<span class="chip-turma ${destaque}">${t}</span>`;
+          }).join("");
+
+          const temposHtml = item.tempos.map(tp => {
+            const destaque = tempoSelecionado === tp ? "highlight" : "";
+            return `<span class="chip-tempo ${destaque}">${tp}</span>`;
+          }).join("");
+
+          return `
+            <article class="room-card ${item.especial ? "sala-especial" : ""}">
+              <div class="room-top">
+                <div class="room-name">📍 ${item.sala}</div>
+                <div class="prof-pill">👩‍🏫 ${item.professor}</div>
+              </div>
+
+              <div class="info-row">
+                <span class="row-tag">Turmas:</span>
+                ${turmasHtml}
+              </div>
+
+              <div class="info-row">
+                <span class="row-tag">Tempos:</span>
+                ${temposHtml}
+              </div>
+            </article>
+          `;
+        }).join("");
       }
 
-      container.innerHTML = lista.map(item => {
-        const turmasHtml = item.turmas.map(t => {
-          const destaque = turmaFiltro === t ? "highlight" : "";
-          return `<span class="chip-turma ${destaque}">${t}</span>`;
-        }).join("");
-
-        const temposHtml = item.tempos.map(tp => {
-          const destaque = tempoSelecionado === tp ? "highlight" : "";
-          return `<span class="chip-tempo ${destaque}">${tp}</span>`;
-        }).join("");
-
-        return `
-          <article class="room-card ${item.especial ? "sala-especial" : ""}">
-            <div class="room-top">
-              <div class="room-name">📍 ${item.sala}</div>
-              <div class="prof-pill">👩‍🏫 ${item.professor}</div>
-            </div>
-
-            <div class="info-row">
-              <span class="row-tag">Turmas:</span>
-              ${turmasHtml}
-            </div>
-
-            <div class="info-row">
-              <span class="row-tag">Tempos:</span>
-              ${temposHtml}
-            </div>
-          </article>
+      if (listaMat.length === 0) {
+        containerMat.innerHTML = `
+          <div class="empty-state">
+            Nenhuma sala de Recuperação de Matemática encontrada para este filtro.
+          </div>
         `;
-      }).join("");
+      } else {
+        containerMat.innerHTML = listaMat.map(item => {
+          const turmasHtml = item.turmas.map(t => {
+            const destaque = turmaFiltro === t ? "highlight" : "";
+            return `<span class="chip-turma ${destaque}">${t}</span>`;
+          }).join("");
+
+          const temposHtml = item.tempos.map(tp => {
+            const destaque = tempoSelecionado === tp ? "highlight" : "";
+            return `<span class="chip-tempo ${destaque}">${tp}</span>`;
+          }).join("");
+
+          return `
+            <article class="room-card card-matematica">
+              <div class="room-top">
+                <div class="room-name">📍 ${item.sala}</div>
+                <div class="prof-pill mat-pill">📐 ${item.etapa}</div>
+              </div>
+
+              <div class="info-row">
+                <span class="row-tag">Série:</span>
+                ${turmasHtml}
+              </div>
+
+              <div class="info-row">
+                <span class="row-tag">Tempos:</span>
+                ${temposHtml}
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
     }
 
     window.onload = () => {
