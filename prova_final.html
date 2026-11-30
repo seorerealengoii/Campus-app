@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Controle de Salas — Prova Final</title>
+  <meta name="theme-color" content="#f1f5f9">
+  <style>
+    :root {
+      --bg-surface: #f1f5f9;
+      --card-bg: #ffffff;
+      --border-color: #e2e8f0;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --brand-blue: #0284c7;
+      --brand-blue-light: #e0f2fe;
+      --emerald-bg: #dcfce7;
+      --emerald-text: #166534;
+      --amber-bg: #fef3c7;
+      --amber-text: #92400e;
+      --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      font-family: var(--font-family);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 640px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 32px;
+    }
+
+    header {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 38px; height: 38px;
+      background: var(--brand-blue-light);
+      color: var(--brand-blue);
+      border-radius: 11px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .brand-text h1 { font-size: 0.98rem; font-weight: 800; color: var(--text-main); }
+    .brand-text p { font-size: 0.72rem; font-weight: 600; color: var(--brand-blue); }
+
+    .count-badge {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    /* PAINEL DE FILTROS */
+    .filter-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .filter-label {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      letter-spacing: 0.03em;
+    }
+
+    /* BOTÕES RÁPIDOS DE TEMPO */
+    .tempos-bar {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 5px;
+    }
+
+    .tempo-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 9px;
+      padding: 8px 2px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .tempo-btn.active {
+      background: var(--brand-blue);
+      border-color: var(--brand-blue);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.25);
+    }
+
+    .select-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .clean-select {
+      width: 100%;
+      padding: 10px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-main);
+      font-family: inherit;
+      outline: none;
+    }
+    .clean-select:focus {
+      border-color: var(--brand-blue);
+      background: #ffffff;
+    }
+
+    .btn-clear {
+      background: transparent;
+      border: 1px dashed var(--border-color);
+      border-radius: 9px;
+      padding: 7px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: none;
+    }
+    .btn-clear.visible { display: block; }
+    .btn-clear:hover { color: var(--brand-blue); border-color: var(--brand-blue); }
+
+    /* LISTA DE SALAS */
+    .rooms-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .room-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-left: 5px solid var(--brand-blue);
+      border-radius: 15px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.03);
+    }
+
+    .room-card.sala-especial {
+      border-left-color: #8b5cf6;
+    }
+
+    .room-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .room-name {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .prof-pill {
+      background: var(--brand-blue-light);
+      color: var(--brand-blue);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .info-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .row-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      min-width: 56px;
+    }
+
+    .chip-turma {
+      background: var(--emerald-bg);
+      color: var(--emerald-text);
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+    .chip-turma.highlight {
+      outline: 2px solid #16a34a;
+    }
+
+    .chip-tempo {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 3px 8px;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+    .chip-tempo.highlight {
+      background: var(--amber-bg);
+      border-color: #f59e0b;
+      color: var(--amber-text);
+    }
+
+    .empty-state {
+      background: var(--card-bg);
+      border: 1px dashed var(--border-color);
+      border-radius: 15px;
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    @media (max-width: 420px) {
+      .select-grid { grid-template-columns: 1fr; }
+      .tempos-bar { grid-template-columns: repeat(4, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <header>
+      <div class="brand">
+        <div class="brand-icon">📝</div>
+        <div class="brand-text">
+          <h1>Aulas • Prova Final</h1>
+          <p>Controle de Salas, Turmas & Tempos</p>
+        </div>
+      </div>
+      <div class="count-badge" id="contador">8 ensalamentos</div>
+    </header>
+
+    <!-- FILTROS -->
+    <section class="filter-card">
+      <div>
+        <span class="filter-label">Filtrar por Tempo</span>
+        <div class="tempos-bar" id="temposBar">
+          <button type="button" class="tempo-btn active" data-tempo="" onclick="selecionarTempo('')">Todos</button>
+          <button type="button" class="tempo-btn" data-tempo="T1" onclick="selecionarTempo('T1')">T1</button>
+          <button type="button" class="tempo-btn" data-tempo="T2" onclick="selecionarTempo('T2')">T2</button>
+          <button type="button" class="tempo-btn" data-tempo="T3" onclick="selecionarTempo('T3')">T3</button>
+          <button type="button" class="tempo-btn" data-tempo="T4" onclick="selecionarTempo('T4')">T4</button>
+          <button type="button" class="tempo-btn" data-tempo="T5" onclick="selecionarTempo('T5')">T5</button>
+          <button type="button" class="tempo-btn" data-tempo="T6" onclick="selecionarTempo('T6')">T6</button>
+          <button type="button" class="tempo-btn" data-tempo="T7" onclick="selecionarTempo('T7')">T7</button>
+        </div>
+      </div>
+
+      <div class="select-grid">
+        <div>
+          <label class="filter-label" for="filtroTurma">Filtrar por Turma</label>
+          <select id="filtroTurma" class="clean-select" onchange="aplicarFiltros()">
+            <option value="">Todas as turmas</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="filter-label" for="filtroProfessor">Filtrar por Professor(a)</label>
+          <select id="filtroProfessor" class="clean-select" onchange="aplicarFiltros()">
+            <option value="">Todos(as) os(as) professores(as)</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="button" class="btn-clear" id="btnLimpar" onclick="limparFiltros()">
+        ✕ Limpar todos os filtros
+      </button>
+    </section>
+
+    <!-- CARDS -->
+    <main class="rooms-list" id="listaSalas"></main>
+  </div>
+
+  <script>
+    const DADOS_PROVA_FINAL = [
+      {
+        sala: "Sala 1 – Bloco B",
+        professor: "Raquel",
+        tempos: ["T1", "T2", "T3"],
+        turmas: ["602"]
+      },
+      {
+        sala: "Sala 2 – Bloco B",
+        professor: "Marcelo",
+        tempos: ["T5", "T6", "T7"],
+        turmas: ["2202", "2206"]
+      },
+      {
+        sala: "Sala 4 – Bloco B",
+        professor: "Fabiana",
+        tempos: ["T3", "T4"],
+        turmas: ["2302"]
+      },
+      {
+        sala: "Sala 5 – Bloco B",
+        professor: "Amanda Dib",
+        tempos: ["T1", "T2", "T3"],
+        turmas: ["604", "606"]
+      },
+      {
+        sala: "Sala 6 – Bloco B",
+        professor: "Ana Bula",
+        tempos: ["T4", "T5", "T6", "T7"],
+        turmas: ["2106", "2108", "Ad 2110"]
+      },
+      {
+        sala: "Sala 7 – Bloco B",
+        professor: "Gabriela",
+        tempos: ["T1", "T2", "T3"],
+        turmas: ["804"]
+      },
+      {
+        sala: "Sala 7 – Bloco B",
+        professor: "Gabriela",
+        tempos: ["T4", "T5", "T6", "T7"],
+        turmas: ["IM 2112", "2102", "2104"]
+      },
+      {
+        sala: "Sala de Português",
+        professor: "Priscila Menezes",
+        tempos: ["T5", "T6", "T7"],
+        turmas: ["IM 1209", "Ad 2208"],
+        especial: true
+      }
+    ];
+
+    let tempoSelecionado = "";
+
+    function popularSelects() {
+      const selTurma = document.getElementById("filtroTurma");
+      const selProf = document.getElementById("filtroProfessor");
+
+      const turmasUnicas = [...new Set(DADOS_PROVA_FINAL.flatMap(item => item.turmas))]
+        .sort((a, b) => a.localeCompare(b, "pt-BR", { numeric: true }));
+
+      const profsUnicos = [...new Set(DADOS_PROVA_FINAL.map(item => item.professor))]
+        .sort((a, b) => a.localeCompare(b, "pt-BR"));
+
+      turmasUnicas.forEach(turma => {
+        const opt = document.createElement("option");
+        opt.value = turma;
+        opt.textContent = `Turma ${turma}`;
+        selTurma.appendChild(opt);
+      });
+
+      profsUnicos.forEach(prof => {
+        const opt = document.createElement("option");
+        opt.value = prof;
+        opt.textContent = prof;
+        selProf.appendChild(opt);
+      });
+    }
+
+    function selecionarTempo(tempo) {
+      tempoSelecionado = tempo;
+      document.querySelectorAll(".tempo-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tempo === tempo);
+      });
+      aplicarFiltros();
+    }
+
+    function limparFiltros() {
+      tempoSelecionado = "";
+      document.getElementById("filtroTurma").value = "";
+      document.getElementById("filtroProfessor").value = "";
+      document.querySelectorAll(".tempo-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tempo === "");
+      });
+      aplicarFiltros();
+    }
+
+    function aplicarFiltros() {
+      const turmaFiltro = document.getElementById("filtroTurma").value;
+      const profFiltro = document.getElementById("filtroProfessor").value;
+
+      const temFiltroAtivo = Boolean(tempoSelecionado || turmaFiltro || profFiltro);
+      document.getElementById("btnLimpar").classList.toggle("visible", temFiltroAtivo);
+
+      const filtrados = DADOS_PROVA_FINAL.filter(item => {
+        const matchTempo = !tempoSelecionado || item.tempos.includes(tempoSelecionado);
+        const matchTurma = !turmaFiltro || item.turmas.includes(turmaFiltro);
+        const matchProf = !profFiltro || item.professor === profFiltro;
+        return matchTempo && matchTurma && matchProf;
+      });
+
+      renderizar(filtrados, turmaFiltro);
+    }
+
+    function renderizar(lista, turmaFiltro) {
+      const container = document.getElementById("listaSalas");
+      const contador = document.getElementById("contador");
+
+      contador.textContent = `${lista.length} ${lista.length === 1 ? "sala encontrada" : "salas"}`;
+
+      if (lista.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            Nenhuma aula de Prova Final encontrada para essa combinação de filtros.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = lista.map(item => {
+        const turmasHtml = item.turmas.map(t => {
+          const destaque = turmaFiltro === t ? "highlight" : "";
+          return `<span class="chip-turma ${destaque}">${t}</span>`;
+        }).join("");
+
+        const temposHtml = item.tempos.map(tp => {
+          const destaque = tempoSelecionado === tp ? "highlight" : "";
+          return `<span class="chip-tempo ${destaque}">${tp}</span>`;
+        }).join("");
+
+        return `
+          <article class="room-card ${item.especial ? "sala-especial" : ""}">
+            <div class="room-top">
+              <div class="room-name">📍 ${item.sala}</div>
+              <div class="prof-pill">👩‍🏫 ${item.professor}</div>
+            </div>
+
+            <div class="info-row">
+              <span class="row-tag">Turmas:</span>
+              ${turmasHtml}
+            </div>
+
+            <div class="info-row">
+              <span class="row-tag">Tempos:</span>
+              ${temposHtml}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    window.onload = () => {
+      popularSelects();
+      aplicarFiltros();
+    };
+  </script>
+</body>
+</html>
