@@ -18,6 +18,7 @@
       --emerald-text: #166534;
       --amber-bg: #fef3c7;
       --amber-text: #92400e;
+      --amber-border: #f59e0b;
       --indigo-bg: #e0e7ff;
       --indigo-text: #3730a3;
       --indigo-border: #4f46e5;
@@ -41,8 +42,8 @@
       max-width: 640px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      padding-bottom: 36px;
+      gap: 16px;
+      padding-bottom: 40px;
     }
 
     header {
@@ -161,31 +162,76 @@
     .btn-clear.visible { display: block; }
     .btn-clear:hover { color: var(--brand-blue); border-color: var(--brand-blue); }
 
-    /* CABEÇALHO DE SEÇÃO */
+    /* SEPARADORES DE SEÇÃO DESTACADOS */
     .section-block {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
     }
 
-    .section-header {
+    .section-banner {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 2px 4px;
+      padding: 13px 16px;
+      border-radius: 14px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
     }
 
-    .section-title {
-      font-size: 0.8rem;
+    .banner-portugues {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #ffffff;
+    }
+
+    .banner-matematica {
+      background: linear-gradient(135deg, #4f46e5, #3730a3);
+      color: #ffffff;
+      margin-top: 6px;
+    }
+
+    .banner-info h2 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    .banner-info p {
+      font-size: 0.73rem;
+      opacity: 0.9;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .banner-count {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .divider-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 4px 0;
+    }
+    .divider-line::before,
+    .divider-line::after {
+      content: "";
+      flex: 1;
+      height: 2px;
+      background: #cbd5e1;
+      border-radius: 2px;
+    }
+    .divider-line span {
+      font-size: 0.68rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-    }
-
-    .section-count {
-      font-size: 0.72rem;
-      font-weight: 700;
+      letter-spacing: 0.08em;
       color: var(--text-muted);
     }
 
@@ -208,12 +254,14 @@
       box-shadow: 0 2px 4px rgba(15, 23, 42, 0.03);
     }
 
-    .room-card.sala-especial {
-      border-left-color: #8b5cf6;
-    }
-
     .room-card.card-matematica {
       border-left-color: var(--indigo-border);
+    }
+
+    .room-card.card-espera {
+      border: 1.5px dashed var(--amber-border);
+      border-left: 6px solid var(--amber-border);
+      background: #fffbeb;
     }
 
     .room-top {
@@ -221,6 +269,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .room-name {
@@ -242,6 +291,21 @@
     .prof-pill.mat-pill {
       background: var(--indigo-bg);
       color: var(--indigo-text);
+    }
+
+    .prof-pill.espera-pill {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border: 1px solid #fcd34d;
+    }
+
+    .espera-note {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--amber-text);
+      background: rgba(254, 243, 199, 0.75);
+      padding: 6px 10px;
+      border-radius: 8px;
     }
 
     .info-row {
@@ -314,7 +378,7 @@
           <p>Controle de Salas, Turmas & Tempos</p>
         </div>
       </div>
-      <div class="count-badge" id="contador">14 salas</div>
+      <div class="count-badge" id="contador">15 salas</div>
     </header>
 
     <!-- FILTROS -->
@@ -354,20 +418,30 @@
       </button>
     </section>
 
-    <!-- SEÇÃO 1: PROVA FINAL (COMO ESTAVA) -->
+    <!-- SEÇÃO 1: PORTUGUÊS / PROVA FINAL -->
     <section class="section-block" id="secaoProvaFinal">
-      <div class="section-header">
-        <span class="section-title">📘 Aulas • Prova Final (Bloco B & Português)</span>
-        <span class="section-count" id="countProvaFinal"></span>
+      <div class="section-banner banner-portugues">
+        <div class="banner-info">
+          <h2>📘 Português • Prova Final</h2>
+          <p>Ensalamento no Bloco B</p>
+        </div>
+        <span class="banner-count" id="countProvaFinal">8 salas</span>
       </div>
       <div class="rooms-list" id="listaSalas"></div>
     </section>
 
-    <!-- SEÇÃO 2: RECUPERAÇÃO DE MATEMÁTICA (CARDS EMBAIXO) -->
+    <div class="divider-line">
+      <span>Divisão de Disciplinas</span>
+    </div>
+
+    <!-- SEÇÃO 2: RECUPERAÇÃO DE MATEMÁTICA -->
     <section class="section-block" id="secaoMatematica">
-      <div class="section-header">
-        <span class="section-title">📐 Recuperação de Matemática (Bloco A)</span>
-        <span class="section-count" id="countMatematica"></span>
+      <div class="section-banner banner-matematica">
+        <div class="banner-info">
+          <h2>📐 Matemática • Recuperação</h2>
+          <p>Ensalamento no Bloco A</p>
+        </div>
+        <span class="banner-count" id="countMatematica">7 salas</span>
       </div>
       <div class="rooms-list" id="listaMatematica"></div>
     </section>
@@ -380,6 +454,12 @@
         professor: "Raquel",
         tempos: ["T1", "T2", "T3"],
         turmas: ["602"]
+      },
+      {
+        sala: "Sala 1 – Bloco B",
+        professor: "Priscila Menezes",
+        tempos: ["T5", "T6", "T7"],
+        turmas: ["IM 1209", "Ad 2208"]
       },
       {
         sala: "Sala 2 – Bloco B",
@@ -416,13 +496,6 @@
         professor: "Gabriela",
         tempos: ["T4", "T5", "T6", "T7"],
         turmas: ["IM 2112", "2102", "2104"]
-      },
-      {
-        sala: "Sala de Português",
-        professor: "Priscila Menezes",
-        tempos: ["T5", "T6", "T7"],
-        turmas: ["IM 1209", "Ad 2208"],
-        especial: true
       }
     ];
 
@@ -438,6 +511,14 @@
         etapa: "Ensino Médio",
         tempos: ["T1", "T2", "T3"],
         turmas: ["2ª Série EM"]
+      },
+      {
+        sala: "Sala 3 – Bloco A",
+        etapa: "Sala em Espera",
+        tempos: ["T4", "T5", "T6", "T7"],
+        turmas: ["602"],
+        espera: true,
+        observacao: "⏳ Sala reservada em espera específica para a turma 602, caso precise."
       },
       {
         sala: "Sala 4 – Bloco A",
@@ -472,7 +553,7 @@
       const selProf = document.getElementById("filtroProfessor");
 
       const grupoPF = document.createElement("optgroup");
-      grupoPF.label = "Turmas — Prova Final";
+      grupoPF.label = "Turmas — Português (Prova Final)";
 
       const turmasPF = [...new Set(DADOS_PROVA_FINAL.flatMap(item => item.turmas))]
         .sort((a, b) => a.localeCompare(b, "pt-BR", { numeric: true }));
@@ -486,13 +567,13 @@
       selTurma.appendChild(grupoPF);
 
       const grupoMat = document.createElement("optgroup");
-      grupoMat.label = "Séries — Recuperação de Matemática";
+      grupoMat.label = "Séries / Turma — Matemática";
 
       const seriesMat = [...new Set(DADOS_RECUPERACAO_MATEMATICA.flatMap(item => item.turmas))];
       seriesMat.forEach(serie => {
         const opt = document.createElement("option");
         opt.value = serie;
-        opt.textContent = serie;
+        opt.textContent = serie === "602" ? "Turma 602 (Espera Mat.)" : serie;
         grupoMat.appendChild(opt);
       });
       selTurma.appendChild(grupoMat);
@@ -564,7 +645,7 @@
       if (listaPF.length === 0) {
         containerPF.innerHTML = `
           <div class="empty-state">
-            Nenhuma sala de Prova Final encontrada para este filtro.
+            Nenhuma sala de Português encontrada para este filtro.
           </div>
         `;
       } else {
@@ -580,7 +661,7 @@
           }).join("");
 
           return `
-            <article class="room-card ${item.especial ? "sala-especial" : ""}">
+            <article class="room-card">
               <div class="room-top">
                 <div class="room-name">📍 ${item.sala}</div>
                 <div class="prof-pill">👩‍🏫 ${item.professor}</div>
@@ -618,15 +699,22 @@
             return `<span class="chip-tempo ${destaque}">${tp}</span>`;
           }).join("");
 
+          const cardClass = item.espera ? "room-card card-espera" : "room-card card-matematica";
+          const pillClass = item.espera ? "prof-pill espera-pill" : "prof-pill mat-pill";
+          const pillIcon = item.espera ? "⏳" : "📐";
+          const obsHtml = item.observacao ? `<div class="espera-note">${item.observacao}</div>` : "";
+
           return `
-            <article class="room-card card-matematica">
+            <article class="${cardClass}">
               <div class="room-top">
                 <div class="room-name">📍 ${item.sala}</div>
-                <div class="prof-pill mat-pill">📐 ${item.etapa}</div>
+                <div class="${pillClass}">${pillIcon} ${item.etapa}</div>
               </div>
 
+              ${obsHtml}
+
               <div class="info-row">
-                <span class="row-tag">Série:</span>
+                <span class="row-tag">${item.espera ? "Turma:" : "Série:"}</span>
                 ${turmasHtml}
               </div>
 
