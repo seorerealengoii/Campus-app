@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEORE — Organização dos COCs</title>
+  <meta name="theme-color" content="#f1f5f9">
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --blue: #0284c7;
+      --blue-light: #e0f2fe;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --green-text: #166534;
+      --amber: #f59e0b;
+      --amber-bg: #fef3c7;
+      --amber-text: #92400e;
+      --slate-bg: #e2e8f0;
+      --slate-text: #334155;
+      --red: #dc2626;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 600px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 40px;
+    }
+
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand h1 { font-size: 1rem; font-weight: 800; }
+    .brand p { font-size: 0.72rem; font-weight: 600; color: var(--blue); }
+
+    .btn-refresh {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    /* RESUMO */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .stat-num { font-size: 1.25rem; font-weight: 800; line-height: 1.1; }
+    .stat-lbl { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+    .stat-andamento .stat-num { color: #d97706; }
+    .stat-concluido .stat-num { color: var(--green); }
+    .stat-nao .stat-num { color: var(--muted); }
+
+    /* FORMULÁRIO DE ADIÇÃO */
+    .card-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .section-title { font-size: 0.74rem; font-weight: 800; text-transform: uppercase; color: var(--muted); }
+
+    .add-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1.2fr auto;
+      gap: 8px;
+    }
+    .input-clean, .select-clean {
+      width: 100%;
+      padding: 10px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      outline: none;
+      font-family: inherit;
+    }
+    .input-clean:focus, .select-clean:focus { border-color: var(--blue); background: #fff; }
+
+    .btn-add {
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 0 14px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* FILTROS */
+    .filter-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 4px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    /* LISTAGEM */
+    .list-container { display: flex; flex-direction: column; gap: 9px; }
+
+    .turma-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 5px solid #94a3b8;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .turma-card.st-EM_ANDAMENTO { border-left-color: var(--amber); background: #fffbeb; }
+    .turma-card.st-CONCLUÍDO { border-left-color: var(--green); background: #f0fdf4; }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .turma-info { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .turma-name { font-size: 1rem; font-weight: 800; }
+    .badge {
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .b-NAO { background: var(--slate-bg); color: var(--slate-text); }
+    .b-AND { background: var(--amber-bg); color: var(--amber-text); }
+    .b-CON { background: var(--green-bg); color: var(--green-text); }
+
+    .btn-del {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 0.95rem;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+    .btn-del:hover { color: var(--red); }
+
+    .meta { font-size: 0.7rem; color: var(--muted); }
+
+    .status-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .st-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 4px;
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .st-btn.active-NAO { background: var(--slate-bg); border-color: #94a3b8; color: var(--slate-text); }
+    .st-btn.active-AND { background: var(--amber-bg); border-color: var(--amber); color: var(--amber-text); }
+    .st-btn.active-CON { background: var(--green-bg); border-color: var(--green); color: var(--green-text); }
+
+    .empty {
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; }
+
+    @media (max-width: 460px) {
+      .add-row { grid-template-columns: 1fr 1fr; }
+      .btn-add { grid-column: span 2; padding: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toast" id="toast">Salvo!</div>
+
+  <div class="app">
+    <header>
+      <div class="brand">
+        <h1>📋 Organização dos COCs</h1>
+        <p>Painel sincronizado com a Planilha Google</p>
+      </div>
+      <button class="btn-refresh" onclick="carregarDados(true)">🔄 Atualizar</button>
+    </header>
+
+    <div class="stats-grid">
+      <div class="stat-card stat-andamento">
+        <div class="stat-num" id="cntAndamento">0</div>
+        <div class="stat-lbl">Em andamento</div>
+      </div>
+      <div class="stat-card stat-concluido">
+        <div class="stat-num" id="cntConcluido">0</div>
+        <div class="stat-lbl">Concluído</div>
+      </div>
+      <div class="stat-card stat-nao">
+        <div class="stat-num" id="cntNao">0</div>
+        <div class="stat-lbl">Não iniciado</div>
+      </div>
+    </div>
+
+    <section class="card-box">
+      <div class="section-title">➕ Adicionar ou Atualizar Turma na Planilha</div>
+      <div class="add-row">
+        <input type="text" id="inpTurma" class="input-clean" placeholder="Ex: 601, 1103, IM 2112" />
+        <select id="selStatus" class="select-clean">
+          <option value="NÃO INICIADO">NÃO INICIADO</option>
+          <option value="EM ANDAMENTO">EM ANDAMENTO</option>
+          <option value="CONCLUÍDO">CONCLUÍDO</option>
+        </select>
+        <button class="btn-add" id="btnSalvar" onclick="adicionarTurma()">Salvar</button>
+      </div>
+    </section>
+
+    <section class="card-box">
+      <input type="text" id="inpBusca" class="input-clean" placeholder="🔍 Buscar turma..." oninput="renderizar()" />
+      <div class="filter-pills">
+        <button class="pill active" data-filtro="" onclick="setFiltro('')">Todas</button>
+        <button class="pill" data-filtro="EM ANDAMENTO" onclick="setFiltro('EM ANDAMENTO')">Em andamento</button>
+        <button class="pill" data-filtro="CONCLUÍDO" onclick="setFiltro('CONCLUÍDO')">Concluídas</button>
+        <button class="pill" data-filtro="NÃO INICIADO" onclick="setFiltro('NÃO INICIADO')">Não iniciadas</button>
+      </div>
+    </section>
+
+    <main class="list-container" id="listaTurmas">
+      <div class="empty">Carregando turmas da planilha...</div>
+    </main>
+  </div>
+
+  <script>
+    const API_COC_URL = "https://script.google.com/macros/s/AKfycbwHtmChzAH6vCODxH4xxttd7fP8Cj97xoi93iKjLfSQAqUmfiX1aIG3SgnRU1PIClIr/exec";
+    let TURMAS = [];
+    let filtroStatus = "";
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.innerText = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function setFiltro(st) {
+      filtroStatus = st;
+      document.querySelectorAll(".pill").forEach(b => {
+        b.classList.toggle("active", b.dataset.filtro === st);
+      });
+      renderizar();
+    }
+
+    async function carregarDados(manual = false) {
+      try {
+        const res = await fetch(`${API_COC_URL}?t=${Date.now()}`);
+        const data = await res.json();
+        if (data && data.ok === false) throw new Error(data.error);
+        TURMAS = data.turmas || [];
+        renderizar();
+        if (manual) showToast("✅ Lista atualizada!");
+      } catch (err) {
+        document.getElementById("listaTurmas").innerHTML =
+          `<div class="empty" style="color:#dc2626;">⚠️ Erro ao conectar com a planilha. Confira a implantação do Apps Script.</div>`;
+        if (manual) showToast("⚠️ Falha na conexão.");
+      }
+    }
+
+    async function salvarNaPlanilha(turma, status) {
+      const res = await fetch(API_COC_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "salvar", turma, status })
+      });
+      const data = await res.json();
+      if (data && data.ok === false) throw new Error(data.error);
+    }
+
+    async function adicionarTurma() {
+      const inp = document.getElementById("inpTurma");
+      const sel = document.getElementById("selStatus");
+      const btn = document.getElementById("btnSalvar");
+      const turma = inp.value.trim();
+      const status = sel.value;
+
+      if (!turma) {
+        showToast("⚠️ Digite o nome/número da turma.");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.innerText = "...";
+      try {
+        await salvarNaPlanilha(turma, status);
+        inp.value = "";
+        showToast(`✅ ${turma} salva na planilha!`);
+        await carregarDados(false);
+      } catch (err) {
+        showToast("⚠️ Erro ao salvar: " + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "Salvar";
+      }
+    }
+
+    async function mudarStatus(turma, novoStatus) {
+      try {
+        showToast(`⏳ Atualizando ${turma}...`);
+        await salvarNaPlanilha(turma, novoStatus);
+        showToast(`✅ ${turma}: ${novoStatus}`);
+        await carregarDados(false);
+      } catch (err) {
+        showToast("⚠️ Erro ao atualizar.");
+      }
+    }
+
+    async function removerTurma(turma) {
+      if (!confirm(`Remover a turma ${turma} da planilha?`)) return;
+      try {
+        await fetch(API_COC_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "remover", turma })
+        });
+        showToast(`🗑️ ${turma} removida.`);
+        await carregarDados(false);
+      } catch (err) {
+        showToast("⚠️ Erro ao remover.");
+      }
+    }
+
+    function renderizar() {
+      const busca = document.getElementById("inpBusca").value.toLowerCase().trim();
+
+      let and = 0, con = 0, nao = 0;
+      TURMAS.forEach(t => {
+        if (t.status === "EM ANDAMENTO") and++;
+        else if (t.status === "CONCLUÍDO") con++;
+        else nao++;
+      });
+      document.getElementById("cntAndamento").innerText = and;
+      document.getElementById("cntConcluido").innerText = con;
+      document.getElementById("cntNao").innerText = nao;
+
+      const ordem = { "EM ANDAMENTO": 0, "NÃO INICIADO": 1, "CONCLUÍDO": 2 };
+      const filtradas = TURMAS
+        .filter(t => (!filtroStatus || t.status === filtroStatus) && t.turma.toLowerCase().includes(busca))
+        .sort((a, b) => (ordem[a.status] ?? 1) - (ordem[b.status] ?? 1) || a.turma.localeCompare(b.turma, "pt-BR", { numeric: true }));
+
+      const box = document.getElementById("listaTurmas");
+      if (filtradas.length === 0) {
+        box.innerHTML = `<div class="empty">Nenhuma turma encontrada.</div>`;
+        return;
+      }
+
+      box.innerHTML = filtradas.map(t => {
+        const isAnd = t.status === "EM ANDAMENTO";
+        const isCon = t.status === "CONCLUÍDO";
+        const isNao = !isAnd && !isCon;
+
+        const cardCls = isAnd ? "st-EM_ANDAMENTO" : isCon ? "st-CONCLUÍDO" : "";
+        const badgeCls = isAnd ? "b-AND" : isCon ? "b-CON" : "b-NAO";
+        const turmaEsc = t.turma.replace(/'/g, "\\'");
+
+        return `
+          <div class="turma-card ${cardCls}">
+            <div class="card-top">
+              <div class="turma-info">
+                <span class="turma-name">Turma ${t.turma}</span>
+                <span class="badge ${badgeCls}">${t.status}</span>
+              </div>
+              <button class="btn-del" title="Remover turma" onclick="removerTurma('${turmaEsc}')">🗑️</button>
+            </div>
+            ${t.atualizadoEm ? `<div class="meta">Atualizado em ${t.atualizadoEm}</div>` : ""}
+            <div class="status-actions">
+              <button class="st-btn ${isNao ? "active-NAO" : ""}" onclick="mudarStatus('${turmaEsc}', 'NÃO INICIADO')">Não Iniciado</button>
+              <button class="st-btn ${isAnd ? "active-AND" : ""}" onclick="mudarStatus('${turmaEsc}', 'EM ANDAMENTO')">Em Andamento</button>
+              <button class="st-btn ${isCon ? "active-CON" : ""}" onclick="mudarStatus('${turmaEsc}', 'CONCLUÍDO')">Concluído</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.onload = () => {
+      carregarDados(false);
+      setInterval(() => carregarDados(false), 20000);
+    };
+  </script>
+</body>
+</html>
