@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SEORE digital — COCs (Mediadores)</title>
+  <meta name="theme-color" content="#f1f5f9">
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --blue: #0284c7;
+      --blue-light: #e0f2fe;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --green-text: #166534;
+      --amber: #f59e0b;
+      --amber-bg: #fef3c7;
+      --amber-text: #92400e;
+      --slate-bg: #e2e8f0;
+      --slate-text: #334155;
+      --red: #dc2626;
+      --indigo: #4f46e5;
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    /* TELA DE LOGIN */
+    .login-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+    .login-overlay.hidden { display: none; }
+
+    .login-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px 22px;
+      width: 100%;
+      max-width: 390px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-align: center;
+    }
+    .login-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .made-by {
+      font-size: 0.64rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+    .login-brand h1 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.15;
+    }
+    .login-subtitle {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--blue);
+    }
+    .login-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--blue-light);
+      color: var(--blue);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin: 2px auto 0;
+    }
+    .login-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .login-error {
+      background: #fee2e2;
+      color: var(--red);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: none;
+    }
+    .login-error.show { display: block; }
+    .btn-login {
+      background: var(--blue);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-login:hover { opacity: 0.94; }
+
+    .login-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .login-divider::before,
+    .login-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .btn-professor {
+      display: block;
+      width: 100%;
+      text-decoration: none;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-professor:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    /* APP PRINCIPAL */
+    .app {
+      width: 100%;
+      max-width: 640px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-bottom: 44px;
+    }
+    .app.hidden { display: none; }
+
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; flex-direction: column; }
+    .brand h1 { font-size: 1.15rem; font-weight: 800; line-height: 1.15; }
+    .brand p { font-size: 0.75rem; font-weight: 700; color: var(--blue); margin-top: 2px; }
+    .admin-pill {
+      display: inline-block;
+      background: #e0e7ff;
+      color: #3730a3;
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-left: 4px;
+      text-transform: uppercase;
+      vertical-align: middle;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .btn-top {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .btn-top:hover { border-color: var(--blue); color: var(--blue); }
+    .btn-logout {
+      color: var(--red);
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+    .btn-logout:hover { border-color: var(--red); color: var(--red); }
+
+    /* RESUMO */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .stat-num { font-size: 1.3rem; font-weight: 800; line-height: 1.1; }
+    .stat-lbl { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
+    .stat-andamento .stat-num { color: #d97706; }
+    .stat-concluido .stat-num { color: var(--green); }
+    .stat-nao .stat-num { color: var(--muted); }
+
+    /* FILTROS */
+    .card-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .scope-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .day-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .filter-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 4px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .pill.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+    .pill.day-active {
+      background: var(--indigo);
+      border-color: var(--indigo);
+      color: #fff;
+    }
+    .pill.scope-active {
+      background: var(--text);
+      border-color: var(--text);
+      color: #fff;
+    }
+
+    .input-clean {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+      outline: none;
+      font-family: inherit;
+    }
+    .input-clean:focus { border-color: var(--blue); background: #fff; }
+
+    /* LISTAGEM */
+    .list-container { display: flex; flex-direction: column; gap: 9px; }
+
+    .group-header {
+      background: linear-gradient(135deg, #0284c7, #0369a1);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 6px;
+    }
+    .group-header.fund {
+      background: linear-gradient(135deg, #4f46e5, #3730a3);
+    }
+
+    .turma-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 5px solid #94a3b8;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .turma-card.st-EM_ANDAMENTO { border-left-color: var(--amber); background: #fffbeb; }
+    .turma-card.st-CONCLUÍDO { border-left-color: var(--green); background: #f0fdf4; }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .turma-info { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .turma-name { font-size: 1rem; font-weight: 800; }
+    .badge {
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .b-NAO { background: var(--slate-bg); color: var(--slate-text); }
+    .b-AND { background: var(--amber-bg); color: var(--amber-text); }
+    .b-CON { background: var(--green-bg); color: var(--green-text); }
+
+    .details-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .detail-chip {
+      background: rgba(15, 23, 42, 0.05);
+      padding: 3px 8px;
+      border-radius: 6px;
+      color: var(--text);
+    }
+
+    .meta { font-size: 0.68rem; color: var(--muted); }
+    .readonly-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .status-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .st-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 4px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .st-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .st-btn.active-NAO { background: var(--slate-bg); border-color: #94a3b8; color: var(--slate-text); }
+    .st-btn.active-AND { background: var(--amber-bg); border-color: var(--amber); color: var(--amber-text); }
+    .st-btn.active-CON { background: var(--green-bg); border-color: var(--green); color: var(--green-text); }
+
+    .note-22 {
+      background: #e0e7ff;
+      border: 1px solid #c7d2fe;
+      color: #3730a3;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .sync-info {
+      text-align: center;
+      font-size: 0.68rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .empty {
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <div class="toast" id="toast">Salvo!</div>
+
+  <!-- TELA DE LOGIN NA PRÓPRIA PÁGINA -->
+  <div class="login-overlay" id="loginOverlay">
+    <form class="login-card" onsubmit="fazerLogin(event)">
+      <div class="login-brand">
+        <span class="made-by">Feito por Alanderson Alves</span>
+        <h1>SEORE digital</h1>
+        <span class="login-subtitle">Organização dos COCs • Mediadores</span>
+      </div>
+      <div class="login-icon">🔐</div>
+      <p class="login-desc">Digite sua matrícula para acessar e atualizar o andamento das suas turmas.</p>
+      <input
+        type="text"
+        inputmode="numeric"
+        id="inpMatricula"
+        class="input-clean"
+        placeholder="Digite sua matrícula"
+        autocomplete="off"
+        required
+      />
+      <div class="login-error" id="loginError">Matrícula não encontrada. Confira os números.</div>
+      <button type="submit" class="btn-login">Entrar</button>
+      <div class="login-divider">ou</div>
+      <a href="cocs.html" class="btn-professor">👀 Sou Professor (apenas visualizar)</a>
+    </form>
+  </div>
+
+  <!-- PAINEL PRINCIPAL -->
+  <div class="app hidden" id="appMain">
+    <header>
+      <div class="brand">
+        <span class="made-by">Feito por Alanderson Alves</span>
+        <h1>SEORE digital</h1>
+        <p id="userGreeting">Bem-vindo!</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-top" onclick="carregarDados(true)">🔄 Atualizar</button>
+        <button class="btn-top btn-logout" onclick="sair()">Sair</button>
+      </div>
+    </header>
+
+    <div class="stats-grid">
+      <div class="stat-card stat-andamento">
+        <div class="stat-num" id="cntAndamento">0</div>
+        <div class="stat-lbl">Em andamento</div>
+      </div>
+      <div class="stat-card stat-concluido">
+        <div class="stat-num" id="cntConcluido">0</div>
+        <div class="stat-lbl">Concluído</div>
+      </div>
+      <div class="stat-card stat-nao">
+        <div class="stat-num" id="cntNao">0</div>
+        <div class="stat-lbl">Não iniciado</div>
+      </div>
+    </div>
+
+    <section class="card-box">
+      <div class="scope-pills" id="scopeContainer">
+        <button class="pill scope-active" data-scope="minhas" onclick="setScope('minhas')">👤 Minhas Turmas</button>
+        <button class="pill" data-scope="todas" onclick="setScope('todas')">🏫 Todas as Salas</button>
+      </div>
+
+      <input type="text" id="inpBusca" class="input-clean" placeholder="🔍 Buscar turma, sala ou responsável..." oninput="renderizar()" />
+
+      <div class="day-pills">
+        <button class="pill day-active" data-dia="" onclick="setDia('')">Todos os dias</button>
+        <button class="pill" data-dia="18/12" onclick="setDia('18/12')">18/12 • EM/Téc</button>
+        <button class="pill" data-dia="21/12" onclick="setDia('21/12')">21/12 • Fund.</button>
+      </div>
+
+      <div class="filter-pills">
+        <button class="pill active" data-filtro="" onclick="setFiltro('')">Todas</button>
+        <button class="pill" data-filtro="EM ANDAMENTO" onclick="setFiltro('EM ANDAMENTO')">Em andamento</button>
+        <button class="pill" data-filtro="CONCLUÍDO" onclick="setFiltro('CONCLUÍDO')">Concluídas</button>
+        <button class="pill" data-filtro="NÃO INICIADO" onclick="setFiltro('NÃO INICIADO')">Não iniciadas</button>
+      </div>
+    </section>
+
+    <main class="list-container" id="listaTurmas">
+      <div class="empty">Carregando status da planilha...</div>
+    </main>
+
+    <div class="note-22">
+      📅 <strong>22/12:</strong> Vistas de Provas (11h – 13h) • Confraternização Final Complexo de Realengo (14h)
+    </div>
+
+    <div class="sync-info" id="lastSync">Atualização automática a cada 20 segundos</div>
+  </div>
+
+  <script>
+    const API_COC_URL = "https://script.google.com/macros/s/AKfycbwHtmChzAH6vCODxH4xxttd7fP8Cj97xoi93iKjLfSQAqUmfiX1aIG3SgnRU1PIClIr/exec";
+
+    // MATRÍCULAS CADASTRADAS (incluindo matrícula mestre)
+    const MEDIADORES = {
+      "123321": "Administrador",
+      "1531199": "Ana Cristina",
+      "1028132": "Vivian",
+      "1356307": "Rita",
+      "1488319": "Marquinhos",
+      "266550": "Márcia Mofacto"
+    };
+
+    const MASTER_MATRICULA = "123321";
+
+    // BASE PRÉ-CADASTRADA DAS DUAS TABELAS
+    const TURMAS_BASE = [
+      // === 18/12 — ENSINO MÉDIO E TÉCNICO — MANHÃ (8h - 12h) ===
+      { turma: "1101", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 4", resp: "Ana Cristina / Vivian (10h)", mediadores: ["Ana Cristina", "Vivian"] },
+      { turma: "1103", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 4", resp: "Ana Cristina / Vivian (10h)", mediadores: ["Ana Cristina", "Vivian"] },
+      { turma: "1105", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 4", resp: "Ana Cristina / Vivian (10h)", mediadores: ["Ana Cristina", "Vivian"] },
+      { turma: "1107", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 4", resp: "Ana Cristina / Vivian (10h)", mediadores: ["Ana Cristina", "Vivian"] },
+
+      { turma: "1201", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 5", resp: "Rita", mediadores: ["Rita"] },
+      { turma: "1203", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 5", resp: "Rita", mediadores: ["Rita"] },
+      { turma: "1205", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 5", resp: "Rita", mediadores: ["Rita"] },
+      { turma: "1207", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 5", resp: "Rita", mediadores: ["Rita"] },
+
+      { turma: "1301", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 6", resp: "Marquinhos", mediadores: ["Marquinhos"] },
+      { turma: "1303", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 6", resp: "Marquinhos", mediadores: ["Marquinhos"] },
+      { turma: "1305", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 6", resp: "Marquinhos", mediadores: ["Marquinhos"] },
+      { turma: "1307", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 6", resp: "Marquinhos", mediadores: ["Marquinhos"] },
+      { turma: "1309", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 6", resp: "Marquinhos", mediadores: ["Marquinhos"] },
+      { turma: "2302", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 6", resp: "Marquinhos", mediadores: ["Marquinhos"] },
+
+      // === 18/12 — ENSINO MÉDIO E TÉCNICO — TARDE (13h - 17h) ===
+      { turma: "2102", dia: "18/12", turno: "Tarde", horario: "13h – 17h", sala: "Sala 4", resp: "Ana Cristina / Marquinhos", mediadores: ["Ana Cristina", "Marquinhos"] },
+      { turma: "2104", dia: "18/12", turno: "Tarde", horario: "13h – 17h", sala: "Sala 4", resp: "Ana Cristina / Marquinhos", mediadores: ["Ana Cristina", "Marquinhos"] },
+      { turma: "2106", dia: "18/12", turno: "Tarde", horario: "13h – 17h", sala: "Sala 4", resp: "Ana Cristina / Marquinhos", mediadores: ["Ana Cristina", "Marquinhos"] },
+      { turma: "2108", dia: "18/12", turno: "Tarde", horario: "13h – 17h", sala: "Sala 4", resp: "Ana Cristina / Marquinhos", mediadores: ["Ana Cristina", "Marquinhos"] },
+
+      { turma: "2202", dia: "18/12", turno: "Tarde", horario: "13h – 17h", sala: "Sala 5", resp: "Rita", mediadores: ["Rita"] },
+      { turma: "2204", dia: "18/12", turno: "Tarde", horario: "13h – 17h", sala: "Sala 5", resp: "Rita", mediadores: ["Rita"] },
+      { turma: "2206", dia: "18/12", turno: "Tarde", horario: "13h – 17h", sala: "Sala 5", resp: "Rita", mediadores: ["Rita"] },
+
+      { turma: "IM 1209", dia: "18/12", turno: "Tarde", horario: "13h – 17h", sala: "Sala 10", resp: "Vivian", mediadores: ["Vivian"] },
+      { turma: "AD 1311", dia: "18/12", turno: "Tarde", horario: "13h – 17h", sala: "Sala 10", resp: "Vivian", mediadores: ["Vivian"] },
+      { turma: "AD 2110", dia: "18/12", turno: "Tarde", horario: "13h – 17h", sala: "Sala 10", resp: "Vivian", mediadores: ["Vivian"] },
+      { turma: "IM 2112", dia: "18/12", turno: "Tarde", horario: "13h – 17h", sala: "Sala 10", resp: "Vivian", mediadores: ["Vivian"] },
+      { turma: "AD 2208", dia: "18/12", turno: "Tarde", horario: "13h – 17h", sala: "Sala 10", resp: "Vivian", mediadores: ["Vivian"] },
+      { turma: "IM 2306", dia: "18/12", turno: "Tarde", horario: "13h – 17h", sala: "Sala 10", resp: "Vivian", mediadores: ["Vivian"] },
+
+      // === 21/12 — FUNDAMENTAL — MANHÃ (9h - 12h) ===
+      { turma: "601", dia: "21/12", turno: "Manhã", horario: "9h – 12h", sala: "Sala 4", resp: "Vivian", mediadores: ["Vivian"] },
+      { turma: "603", dia: "21/12", turno: "Manhã", horario: "9h – 12h", sala: "Sala 4", resp: "Vivian", mediadores: ["Vivian"] },
+
+      { turma: "701", dia: "21/12", turno: "Manhã", horario: "9h – 12h", sala: "Sala 5", resp: "Márcia Mofacto", mediadores: ["Márcia Mofacto"] },
+      { turma: "703", dia: "21/12", turno: "Manhã", horario: "9h – 12h", sala: "Sala 5", resp: "Márcia Mofacto", mediadores: ["Márcia Mofacto"] },
+      { turma: "705", dia: "21/12", turno: "Manhã", horario: "9h – 12h", sala: "Sala 5", resp: "Márcia Mofacto", mediadores: ["Márcia Mofacto"] },
+
+      { turma: "801", dia: "21/12", turno: "Manhã", horario: "9h – 12h", sala: "Sala 6", resp: "Rita", mediadores: ["Rita"] },
+      { turma: "803", dia: "21/12", turno: "Manhã", horario: "9h – 12h", sala: "Sala 6", resp: "Rita", mediadores: ["Rita"] },
+      { turma: "805", dia: "21/12", turno: "Manhã", horario: "9h – 12h", sala: "Sala 6", resp: "Rita", mediadores: ["Rita"] },
+
+      { turma: "901", dia: "21/12", turno: "Manhã", horario: "9h – 12h", sala: "Sala 10", resp: "Marquinhos", mediadores: ["Marquinhos"] },
+      { turma: "903", dia: "21/12", turno: "Manhã", horario: "9h – 12h", sala: "Sala 10", resp: "Marquinhos", mediadores: ["Marquinhos"] },
+
+      // === 21/12 — FUNDAMENTAL — TARDE (13h - 16h) ===
+      { turma: "602", dia: "21/12", turno: "Tarde", horario: "13h – 16h", sala: "Sala 4", resp: "Vivian", mediadores: ["Vivian"] },
+      { turma: "604", dia: "21/12", turno: "Tarde", horario: "13h – 16h", sala: "Sala 4", resp: "Vivian", mediadores: ["Vivian"] },
+      { turma: "606", dia: "21/12", turno: "Tarde", horario: "13h – 16h", sala: "Sala 4", resp: "Vivian", mediadores: ["Vivian"] },
+
+      { turma: "702", dia: "21/12", turno: "Tarde", horario: "13h – 16h", sala: "Sala 5", resp: "Márcia Mofacto", mediadores: ["Márcia Mofacto"] },
+      { turma: "704", dia: "21/12", turno: "Tarde", horario: "13h – 16h", sala: "Sala 5", resp: "Márcia Mofacto", mediadores: ["Márcia Mofacto"] },
+
+      { turma: "802", dia: "21/12", turno: "Tarde", horario: "13h – 16h", sala: "Sala 6", resp: "Rita", mediadores: ["Rita"] },
+      { turma: "804", dia: "21/12", turno: "Tarde", horario: "13h – 16h", sala: "Sala 6", resp: "Rita", mediadores: ["Rita"] },
+
+      { turma: "902", dia: "21/12", turno: "Tarde", horario: "13h – 16h", sala: "Sala 10", resp: "Marquinhos", mediadores: ["Marquinhos"] },
+      { turma: "904", dia: "21/12", turno: "Tarde", horario: "13h – 16h", sala: "Sala 10", resp: "Marquinhos", mediadores: ["Marquinhos"] },
+      { turma: "906", dia: "21/12", turno: "Tarde", horario: "13h – 16h", sala: "Sala 10", resp: "Marquinhos", mediadores: ["Marquinhos"] }
+    ];
+
+    let USUARIO_ATUAL = null; // { matricula, nome, isAdmin }
+    let DADOS_PLANILHA = new Map();
+    let TURMAS_MESCLADAS = [];
+    let filtroStatus = "";
+    let filtroDia = "";
+    let escopoVisao = "minhas";
+    let intervaloSync = null;
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.innerText = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function fazerLogin(e) {
+      e.preventDefault();
+      const mat = document.getElementById("inpMatricula").value.replace(/\D/g, "").trim();
+      const errBox = document.getElementById("loginError");
+
+      if (!MEDIADORES[mat]) {
+        errBox.classList.add("show");
+        return;
+      }
+
+      errBox.classList.remove("show");
+      localStorage.setItem("coc_matricula", mat);
+      iniciarSessao(mat);
+    }
+
+    function iniciarSessao(mat) {
+      const isAdmin = mat === MASTER_MATRICULA;
+      USUARIO_ATUAL = { matricula: mat, nome: MEDIADORES[mat], isAdmin };
+
+      const greeting = document.getElementById("userGreeting");
+      if (isAdmin) {
+        greeting.innerHTML = `Bem-vindo, ${USUARIO_ATUAL.nome}! <span class="admin-pill">Acesso Total</span>`;
+        escopoVisao = "todas";
+        document.getElementById("scopeContainer").style.display = "none";
+      } else {
+        greeting.innerText = `Bem-vindo(a), ${USUARIO_ATUAL.nome}!`;
+        escopoVisao = "minhas";
+        document.getElementById("scopeContainer").style.display = "grid";
+        setScope("minhas");
+      }
+
+      document.getElementById("loginOverlay").classList.add("hidden");
+      document.getElementById("appMain").classList.remove("hidden");
+
+      mesclarDados();
+      renderizar();
+      carregarDados(false);
+
+      if (intervaloSync) clearInterval(intervaloSync);
+      intervaloSync = setInterval(() => carregarDados(false), 20000);
+    }
+
+    function sair() {
+      localStorage.removeItem("coc_matricula");
+      USUARIO_ATUAL = null;
+      if (intervaloSync) clearInterval(intervaloSync);
+      document.getElementById("inpMatricula").value = "";
+      document.getElementById("appMain").classList.add("hidden");
+      document.getElementById("loginOverlay").classList.remove("hidden");
+    }
+
+    function setScope(scope) {
+      escopoVisao = scope;
+      document.querySelectorAll(".scope-pills .pill").forEach(b => {
+        b.classList.toggle("scope-active", b.dataset.scope === scope);
+      });
+      renderizar();
+    }
+
+    function setFiltro(st) {
+      filtroStatus = st;
+      document.querySelectorAll(".filter-pills .pill").forEach(b => {
+        b.classList.toggle("active", b.dataset.filtro === st);
+      });
+      renderizar();
+    }
+
+    function setDia(dia) {
+      filtroDia = dia;
+      document.querySelectorAll(".day-pills .pill").forEach(b => {
+        b.classList.toggle("day-active", b.dataset.dia === dia);
+      });
+      renderizar();
+    }
+
+    function podeEditar(t) {
+      if (!USUARIO_ATUAL) return false;
+      if (USUARIO_ATUAL.isAdmin) return true;
+      return (t.mediadores || []).includes(USUARIO_ATUAL.nome);
+    }
+
+    function mesclarDados() {
+      const lista = TURMAS_BASE.map(item => {
+        const salvo = DADOS_PLANILHA.get(item.turma.toLowerCase());
+        return {
+          ...item,
+          status: salvo ? salvo.status : "NÃO INICIADO",
+          atualizadoEm: salvo ? salvo.atualizadoEm : ""
+        };
+      });
+
+      const baseKeys = new Set(TURMAS_BASE.map(t => t.turma.toLowerCase()));
+      DADOS_PLANILHA.forEach((val, key) => {
+        if (!baseKeys.has(key)) {
+          lista.push({
+            turma: val.turma,
+            dia: "Extra",
+            turno: "",
+            horario: "",
+            sala: "",
+            resp: "",
+            mediadores: [],
+            status: val.status,
+            atualizadoEm: val.atualizadoEm
+          });
+        }
+      });
+
+      TURMAS_MESCLADAS = lista;
+    }
+
+    async function carregarDados(manual = false) {
+      try {
+        const res = await fetch(`${API_COC_URL}?t=${Date.now()}`);
+        const data = await res.json();
+        if (data && data.ok === false) throw new Error(data.error);
+
+        const novoMapa = new Map();
+        (data.turmas || []).forEach(t => {
+          novoMapa.set(String(t.turma).trim().toLowerCase(), {
+            turma: String(t.turma).trim(),
+            status: String(t.status || "NÃO INICIADO").trim().toUpperCase(),
+            atualizadoEm: t.atualizadoEm || ""
+          });
+        });
+
+        DADOS_PLANILHA = novoMapa;
+        mesclarDados();
+        renderizar();
+
+        const agora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        document.getElementById("lastSync").innerText = `Última atualização às ${agora} • Auto a cada 20s`;
+        if (manual) showToast("✅ Sincronizado com a planilha!");
+      } catch (err) {
+        mesclarDados();
+        renderizar();
+        if (manual) showToast("⚠️ Sem resposta da planilha no momento.");
+      }
+    }
+
+    async function mudarStatus(turma, novoStatus) {
+      const item = TURMAS_MESCLADAS.find(t => t.turma === turma);
+      if (!item || !podeEditar(item)) {
+        showToast("🔒 Você só pode alterar suas próprias turmas.");
+        return;
+      }
+
+      try {
+        DADOS_PLANILHA.set(turma.toLowerCase(), {
+          turma,
+          status: novoStatus,
+          atualizadoEm: "Salvando..."
+        });
+        mesclarDados();
+        renderizar();
+
+        const res = await fetch(API_COC_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "salvar",
+            turma,
+            status: novoStatus,
+            alteradoPor: USUARIO_ATUAL.nome
+          })
+        });
+        const data = await res.json();
+        if (data && data.ok === false) throw new Error(data.error);
+
+        showToast(`✅ ${turma}: ${novoStatus}`);
+        await carregarDados(false);
+      } catch (err) {
+        showToast("⚠️ Erro ao atualizar na planilha.");
+      }
+    }
+
+    function renderCard(t) {
+      const isAnd = t.status === "EM ANDAMENTO";
+      const isCon = t.status === "CONCLUÍDO";
+      const isNao = !isAnd && !isCon;
+      const editavel = podeEditar(t);
+
+      const cardCls = isAnd ? "st-EM_ANDAMENTO" : isCon ? "st-CONCLUÍDO" : "";
+      const badgeCls = isAnd ? "b-AND" : isCon ? "b-CON" : "b-NAO";
+      const turmaEsc = t.turma.replace(/'/g, "\\'");
+
+      const chips = [];
+      if (t.dia && t.dia !== "Extra") chips.push(`<span class="detail-chip">📅 ${t.dia}</span>`);
+      if (t.turno) chips.push(`<span class="detail-chip">🕒 ${t.turno} (${t.horario})</span>`);
+      if (t.sala) chips.push(`<span class="detail-chip">📍 ${t.sala}</span>`);
+      if (t.resp) chips.push(`<span class="detail-chip">👤 ${t.resp}</span>`);
+
+      return `
+        <article class="turma-card ${cardCls}">
+          <div class="card-top">
+            <div class="turma-info">
+              <span class="turma-name">Turma ${t.turma}</span>
+              <span class="badge ${badgeCls}">${t.status}</span>
+            </div>
+            ${!editavel ? `<span class="readonly-tag">Somente leitura</span>` : ""}
+          </div>
+          ${chips.length ? `<div class="details-row">${chips.join("")}</div>` : ""}
+          ${t.atualizadoEm ? `<div class="meta">Atualizado em ${t.atualizadoEm}</div>` : ""}
+          <div class="status-actions">
+            <button class="st-btn ${isNao ? "active-NAO" : ""}" ${editavel ? `onclick="mudarStatus('${turmaEsc}', 'NÃO INICIADO')"` : "disabled"}>Não Iniciado</button>
+            <button class="st-btn ${isAnd ? "active-AND" : ""}" ${editavel ? `onclick="mudarStatus('${turmaEsc}', 'EM ANDAMENTO')"` : "disabled"}>Em Andamento</button>
+            <button class="st-btn ${isCon ? "active-CON" : ""}" ${editavel ? `onclick="mudarStatus('${turmaEsc}', 'CONCLUÍDO')"` : "disabled"}>Concluído</button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderizar() {
+      const busca = document.getElementById("inpBusca").value.toLowerCase().trim();
+
+      const porEscopo = TURMAS_MESCLADAS.filter(t => {
+        if (USUARIO_ATUAL && USUARIO_ATUAL.isAdmin) return true;
+        if (escopoVisao === "minhas") return podeEditar(t);
+        return true;
+      });
+
+      const porDia = porEscopo.filter(t => !filtroDia || t.dia === filtroDia);
+
+      let and = 0, con = 0, nao = 0;
+      porDia.forEach(t => {
+        if (t.status === "EM ANDAMENTO") and++;
+        else if (t.status === "CONCLUÍDO") con++;
+        else nao++;
+      });
+      document.getElementById("cntAndamento").innerText = and;
+      document.getElementById("cntConcluido").innerText = con;
+      document.getElementById("cntNao").innerText = nao;
+
+      const filtradas = porDia.filter(t => {
+        const matchStatus = !filtroStatus || t.status === filtroStatus;
+        const texto = `${t.turma} ${t.sala} ${t.resp} ${t.turno} ${t.dia}`.toLowerCase();
+        return matchStatus && texto.includes(busca);
+      });
+
+      const box = document.getElementById("listaTurmas");
+      if (filtradas.length === 0) {
+        box.innerHTML = `<div class="empty">Nenhuma turma encontrada para este filtro.</div>`;
+        return;
+      }
+
+      const grupos = [
+        { chave: "18/12-Manhã", titulo: "📘 18/12 — EM e Técnico • Manhã (8h – 12h)", cls: "" },
+        { chave: "18/12-Tarde", titulo: "📘 18/12 — EM e Técnico • Tarde (13h – 17h)", cls: "" },
+        { chave: "21/12-Manhã", titulo: "📗 21/12 — Fundamental • Manhã (9h – 12h)", cls: "fund" },
+        { chave: "21/12-Tarde", titulo: "📗 21/12 — Fundamental • Tarde (13h – 16h)", cls: "fund" },
+        { chave: "Extra-", titulo: "➕ Turmas Extras", cls: "" }
+      ];
+
+      let html = "";
+      grupos.forEach(g => {
+        const itens = filtradas.filter(t => `${t.dia}-${t.turno}` === g.chave);
+        if (itens.length === 0) return;
+
+        html += `
+          <div class="group-header ${g.cls}">
+            <span>${g.titulo}</span>
+            <span>${itens.length} ${itens.length === 1 ? "turma" : "turmas"}</span>
+          </div>
+          ${itens.map(renderCard).join("")}
+        `;
+      });
+
+      box.innerHTML = html;
+    }
+
+    window.onload = () => {
+      const saved = localStorage.getItem("coc_matricula");
+      if (saved && MEDIADORES[saved]) {
+        iniciarSessao(saved);
+      }
+    };
+  </script>
+</body>
+</html>
