@@ -52,6 +52,47 @@
       gap: 12px;
     }
 
+    /* NOTIFICAÇÃO DE SINCRONIZAÇÃO NO TOPO */
+    .sync-banner {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-12px);
+      background: var(--text);
+      color: #fff;
+      border-left: 6px solid var(--accent);
+      border-radius: 2px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.2);
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
+      max-width: calc(100% - 24px);
+    }
+    .sync-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .sync-spinner {
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      flex-shrink: 0;
+      animation: spin 0.75s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
     /* CABEÇALHO */
     header {
       background: var(--surface);
@@ -375,6 +416,11 @@
 </head>
 <body>
 
+  <div class="sync-banner" id="syncBanner" role="status" aria-live="polite">
+    <span class="sync-spinner"></span>
+    <span>Atualizando com o servidor, aguarde...</span>
+  </div>
+
   <div class="toast" id="toast">Atualizado!</div>
 
   <div class="app">
@@ -567,6 +613,9 @@
     }
 
     async function carregarDados(manual = false) {
+      const banner = document.getElementById("syncBanner");
+      banner.classList.add("show");
+
       try {
         const res = await fetch(`${API_COC_URL}?t=${Date.now()}`);
         const data = await res.json();
@@ -592,6 +641,8 @@
         mesclarDados();
         renderizar();
         if (manual) showToast("Sem resposta da planilha no momento");
+      } finally {
+        banner.classList.remove("show");
       }
     }
 
