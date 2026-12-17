@@ -2,32 +2,41 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>SEORE digital — COCs (Mediadores)</title>
-  <meta name="theme-color" content="#f1f5f9">
+  <meta name="theme-color" content="#f8fafc">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f1f5f9;
-      --card: #ffffff;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
       --border: #e2e8f0;
       --text: #0f172a;
       --muted: #64748b;
-      --blue: #0284c7;
-      --blue-light: #e0f2fe;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --indigo: #4f46e5;
       --green: #16a34a;
-      --green-bg: #dcfce7;
+      --green-soft: #dcfce7;
       --green-text: #166534;
-      --amber: #f59e0b;
-      --amber-bg: #fef3c7;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
       --amber-text: #92400e;
-      --slate-bg: #e2e8f0;
+      --slate: #475569;
+      --slate-soft: #e2e8f0;
       --slate-text: #334155;
       --red: #dc2626;
-      --indigo: #4f46e5;
+      --red-soft: #fef2f2;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
       --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
     body {
       background: var(--bg);
       color: var(--text);
@@ -35,14 +44,15 @@
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: 14px;
+      padding: 16px 14px 48px;
+      line-height: 1.4;
     }
 
-    /* TELA DE LOGIN */
+    /* ===== LOGIN ===== */
     .login-overlay {
       position: fixed;
       inset: 0;
-      background: var(--bg);
+      background: radial-gradient(circle at top, #e0f2fe 0%, var(--bg) 52%);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -52,87 +62,80 @@
     .login-overlay.hidden { display: none; }
 
     .login-card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 28px 22px;
+      border-radius: 24px;
+      padding: 32px 24px 26px;
       width: 100%;
       max-width: 390px;
-      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+      box-shadow: var(--shadow-md);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
       text-align: center;
     }
-    .login-brand {
+    .brand-stack {
       display: flex;
       flex-direction: column;
-      align-items: center;
       gap: 2px;
     }
     .made-by {
       font-size: 0.64rem;
       font-weight: 600;
       color: var(--muted);
-      letter-spacing: 0.02em;
+      letter-spacing: 0.03em;
     }
     .login-brand h1 {
-      font-size: 1.3rem;
+      font-size: 1.45rem;
       font-weight: 800;
+      letter-spacing: -0.03em;
       color: var(--text);
-      line-height: 1.15;
     }
     .login-subtitle {
       font-size: 0.78rem;
       font-weight: 600;
-      color: var(--blue);
-    }
-    .login-icon {
-      width: 52px;
-      height: 52px;
-      background: var(--blue-light);
-      color: var(--blue);
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      margin: 2px auto 0;
+      color: var(--accent);
+      margin-top: 2px;
     }
     .login-desc {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--muted);
-      line-height: 1.4;
+      line-height: 1.45;
+      padding: 0 6px;
     }
     .login-error {
-      background: #fee2e2;
+      background: var(--red-soft);
       color: var(--red);
-      padding: 8px 12px;
-      border-radius: 10px;
+      border: 1px solid #fecaca;
+      padding: 9px 12px;
+      border-radius: 12px;
       font-size: 0.78rem;
-      font-weight: 700;
+      font-weight: 600;
       display: none;
     }
     .login-error.show { display: block; }
+
     .btn-login {
-      background: var(--blue);
+      background: var(--text);
       color: #fff;
       border: none;
-      border-radius: 12px;
-      padding: 12px;
+      border-radius: 14px;
+      padding: 13px;
       font-size: 0.92rem;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
+      transition: transform 0.12s, background 0.15s;
     }
-    .btn-login:hover { opacity: 0.94; }
+    .btn-login:hover { background: #1e293b; }
+    .btn-login:active { transform: scale(0.985); }
 
     .login-divider {
       display: flex;
       align-items: center;
       gap: 10px;
-      color: var(--muted);
+      color: #94a3b8;
       font-size: 0.72rem;
-      font-weight: 700;
+      font-weight: 600;
     }
     .login-divider::before,
     .login-divider::after {
@@ -146,199 +149,229 @@
       display: block;
       width: 100%;
       text-decoration: none;
-      background: var(--bg);
+      background: var(--surface-soft);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 12px;
-      font-size: 0.86rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: border-color 0.2s, color 0.2s;
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      transition: border-color 0.15s, color 0.15s, background 0.15s;
     }
     .btn-professor:hover {
-      border-color: var(--blue);
-      color: var(--blue);
+      background: #fff;
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
-    /* APP PRINCIPAL */
+    /* ===== APP PRINCIPAL ===== */
     .app {
       width: 100%;
-      max-width: 640px;
+      max-width: 660px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      padding-bottom: 44px;
+      gap: 14px;
     }
     .app.hidden { display: none; }
 
     header {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 16px;
+      border-radius: 20px;
+      padding: 16px 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       flex-wrap: wrap;
+      box-shadow: var(--shadow-sm);
     }
-    .brand { display: flex; flex-direction: column; }
-    .brand h1 { font-size: 1.15rem; font-weight: 800; line-height: 1.15; }
-    .brand p { font-size: 0.75rem; font-weight: 700; color: var(--blue); margin-top: 2px; }
+    .brand h1 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .brand p {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 2px;
+    }
     .admin-pill {
       display: inline-block;
-      background: #e0e7ff;
-      color: #3730a3;
-      font-size: 0.62rem;
+      background: #eef2ff;
+      color: var(--indigo);
+      font-size: 0.6rem;
       font-weight: 800;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
-      margin-left: 4px;
+      margin-left: 5px;
       text-transform: uppercase;
+      letter-spacing: 0.03em;
       vertical-align: middle;
     }
 
-    .header-actions {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
+    .header-actions { display: flex; gap: 6px; align-items: center; }
     .btn-top {
-      background: var(--bg);
-      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      border: 1px solid transparent;
       border-radius: 10px;
-      padding: 8px 11px;
-      font-size: 0.75rem;
-      font-weight: 700;
+      padding: 8px 12px;
+      font-size: 0.76rem;
+      font-weight: 600;
       cursor: pointer;
       color: var(--text);
       white-space: nowrap;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
     }
-    .btn-top:hover { border-color: var(--blue); color: var(--blue); }
-    .btn-logout {
-      color: var(--red);
-      border-color: #fecaca;
-      background: #fef2f2;
-    }
-    .btn-logout:hover { border-color: var(--red); color: var(--red); }
+    .btn-top:hover { background: #fff; border-color: var(--border); }
+    .btn-logout { color: var(--red); background: var(--red-soft); }
+    .btn-logout:hover { border-color: #fecaca; color: var(--red); }
 
     /* RESUMO */
     .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      gap: 10px;
     }
     .stat-card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 8px;
+      border-radius: 16px;
+      padding: 12px 10px;
       text-align: center;
+      box-shadow: var(--shadow-sm);
     }
-    .stat-num { font-size: 1.3rem; font-weight: 800; line-height: 1.1; }
-    .stat-lbl { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
-    .stat-andamento .stat-num { color: #d97706; }
+    .stat-num {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .stat-lbl {
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .stat-andamento .stat-num { color: var(--amber); }
     .stat-concluido .stat-num { color: var(--green); }
-    .stat-nao .stat-num { color: var(--muted); }
+    .stat-nao .stat-num { color: var(--slate); }
 
     /* FILTROS */
     .card-box {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 20px;
       padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 10px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .scope-pills {
+    .segmented {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      gap: 4px;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 12px;
     }
-    .day-pills {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-    .filter-pills {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
+    .scope-pills { grid-template-columns: 1fr 1fr; }
+    .day-pills { grid-template-columns: repeat(3, 1fr); }
+    .filter-pills { grid-template-columns: repeat(4, 1fr); }
+
     .pill {
-      background: var(--bg);
-      border: 1px solid var(--border);
+      background: transparent;
+      border: none;
       border-radius: 9px;
-      padding: 8px 4px;
-      font-size: 0.7rem;
-      font-weight: 800;
-      color: var(--text);
+      padding: 8px 6px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
       cursor: pointer;
+      transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+      font-family: inherit;
     }
+    .pill:hover { color: var(--text); }
+    .pill.scope-active,
+    .pill.day-active,
     .pill.active {
-      background: var(--blue);
-      border-color: var(--blue);
-      color: #fff;
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
     }
-    .pill.day-active {
-      background: var(--indigo);
-      border-color: var(--indigo);
-      color: #fff;
-    }
-    .pill.scope-active {
-      background: var(--text);
-      border-color: var(--text);
-      color: #fff;
-    }
+    .pill.day-active { color: var(--indigo); }
+    .pill.active { color: var(--accent); }
 
     .input-clean {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
+      padding: 11px 14px;
+      border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--surface-soft);
       font-size: 0.88rem;
-      font-weight: 600;
+      font-weight: 500;
       color: var(--text);
       outline: none;
       font-family: inherit;
+      transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
     }
-    .input-clean:focus { border-color: var(--blue); background: #fff; }
+    .input-clean::placeholder { color: #94a3b8; }
+    .input-clean:focus {
+      background: var(--surface);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+    }
 
     /* LISTAGEM */
-    .list-container { display: flex; flex-direction: column; gap: 9px; }
+    .list-container { display: flex; flex-direction: column; gap: 10px; }
 
     .group-header {
-      background: linear-gradient(135deg, #0284c7, #0369a1);
-      color: #fff;
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-size: 0.78rem;
-      font-weight: 800;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 6px;
+      padding: 8px 6px 2px;
+      margin-top: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.01em;
     }
-    .group-header.fund {
-      background: linear-gradient(135deg, #4f46e5, #3730a3);
+    .group-header .group-count {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
     }
+    .group-header.fund { color: var(--indigo); }
 
     .turma-card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-left: 5px solid #94a3b8;
-      border-radius: 14px;
-      padding: 12px 14px;
+      border-left: 4px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 14px 16px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s, background 0.2s;
     }
-    .turma-card.st-EM_ANDAMENTO { border-left-color: var(--amber); background: #fffbeb; }
-    .turma-card.st-CONCLUÍDO { border-left-color: var(--green); background: #f0fdf4; }
+    .turma-card.st-EM_ANDAMENTO {
+      border-left-color: #f59e0b;
+      background: #fffdf7;
+    }
+    .turma-card.st-CONCLUÍDO {
+      border-left-color: var(--green);
+      background: #f9fefb;
+    }
 
     .card-top {
       display: flex;
@@ -348,122 +381,291 @@
       flex-wrap: wrap;
     }
     .turma-info { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .turma-name { font-size: 1rem; font-weight: 800; }
+    .turma-name { font-size: 1.04rem; font-weight: 800; letter-spacing: -0.015em; }
+
     .badge {
-      font-size: 0.65rem;
+      font-size: 0.62rem;
       font-weight: 800;
-      padding: 3px 8px;
+      padding: 4px 9px;
       border-radius: 999px;
       text-transform: uppercase;
+      letter-spacing: 0.03em;
     }
-    .b-NAO { background: var(--slate-bg); color: var(--slate-text); }
-    .b-AND { background: var(--amber-bg); color: var(--amber-text); }
-    .b-CON { background: var(--green-bg); color: var(--green-text); }
+    .b-NAO { background: var(--slate-soft); color: var(--slate-text); }
+    .b-AND { background: var(--amber-soft); color: var(--amber-text); }
+    .b-CON { background: var(--green-soft); color: var(--green-text); }
 
     .details-row {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
       font-size: 0.72rem;
-      font-weight: 600;
+      font-weight: 500;
+      color: var(--muted);
     }
     .detail-chip {
-      background: rgba(15, 23, 42, 0.05);
-      padding: 3px 8px;
-      border-radius: 6px;
-      color: var(--text);
+      background: var(--surface-soft);
+      padding: 4px 8px;
+      border-radius: 8px;
+      color: #334155;
     }
 
-    .meta { font-size: 0.68rem; color: var(--muted); }
+    .meta {
+      font-size: 0.68rem;
+      color: #94a3b8;
+      font-weight: 500;
+    }
     .readonly-tag {
       font-size: 0.68rem;
-      font-weight: 700;
-      color: var(--muted);
-      font-style: italic;
+      font-weight: 600;
+      color: #94a3b8;
     }
 
     .status-actions {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
+      padding-top: 2px;
     }
     .st-btn {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 4px;
+      background: var(--surface-soft);
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 9px 6px;
       font-size: 0.68rem;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--muted);
       cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.1s, background 0.15s, border-color 0.15s, color 0.15s;
     }
-    .st-btn:disabled { opacity: 0.5; cursor: not-allowed; }
-    .st-btn.active-NAO { background: var(--slate-bg); border-color: #94a3b8; color: var(--slate-text); }
-    .st-btn.active-AND { background: var(--amber-bg); border-color: var(--amber); color: var(--amber-text); }
-    .st-btn.active-CON { background: var(--green-bg); border-color: var(--green); color: var(--green-text); }
+    .st-btn:active:not(:disabled) { transform: scale(0.97); }
+    .st-btn:hover:not(:disabled) { color: var(--text); border-color: var(--border); }
+    .st-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .st-btn.active-NAO { background: var(--slate-soft); border-color: #cbd5e1; color: var(--slate-text); }
+    .st-btn.active-AND { background: var(--amber-soft); border-color: #fcd34d; color: var(--amber-text); }
+    .st-btn.active-CON { background: var(--green-soft); border-color: #86efac; color: var(--green-text); }
 
     .note-22 {
-      background: #e0e7ff;
+      background: #eef2ff;
       border: 1px solid #c7d2fe;
       color: #3730a3;
-      padding: 10px 12px;
-      border-radius: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
       font-size: 0.76rem;
-      font-weight: 700;
-      line-height: 1.4;
+      font-weight: 600;
+      line-height: 1.45;
     }
 
     .sync-info {
       text-align: center;
       font-size: 0.68rem;
-      color: var(--muted);
-      font-weight: 600;
+      color: #94a3b8;
+      font-weight: 500;
+      margin-top: 4px;
     }
 
     .empty {
-      background: var(--card);
+      background: var(--surface);
       border: 1px dashed var(--border);
-      border-radius: 14px;
-      padding: 24px;
+      border-radius: 16px;
+      padding: 28px 16px;
       text-align: center;
       font-size: 0.84rem;
       color: var(--muted);
-      font-weight: 600;
+      font-weight: 500;
     }
 
+    /* ===== MODAL TRAVA DESLIZANTE (SLIDE TO CONFIRM) ===== */
+    .confirm-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.36);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+      z-index: 300;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    .confirm-backdrop.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .confirm-sheet {
+      width: 100%;
+      max-width: 460px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 20px 20px 22px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transform: translateY(20px);
+      transition: transform 0.22s ease;
+    }
+    .confirm-backdrop.show .confirm-sheet {
+      transform: translateY(0);
+    }
+    .sheet-handle {
+      width: 38px;
+      height: 4px;
+      background: #cbd5e1;
+      border-radius: 999px;
+      margin: -4px auto 0;
+    }
+    .confirm-header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .confirm-eyebrow {
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .confirm-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .confirm-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .confirm-status-tag {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    /* TRILHO DESLIZANTE */
+    .slider-track {
+      position: relative;
+      height: 56px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .slider-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0;
+      border-radius: 999px;
+      background: var(--slate-soft);
+      transition: background 0.2s;
+    }
+    .slider-track.mode-AND .slider-fill { background: #fef3c7; }
+    .slider-track.mode-CON .slider-fill { background: #dcfce7; }
+
+    .slider-label {
+      position: relative;
+      z-index: 1;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      pointer-events: none;
+      transition: opacity 0.15s;
+      padding-left: 28px;
+    }
+    .slider-thumb {
+      position: absolute;
+      left: 4px;
+      top: 4px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: var(--slate);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: grab;
+      z-index: 2;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.2);
+      touch-action: none;
+    }
+    .slider-thumb:active { cursor: grabbing; }
+    .slider-track.mode-AND .slider-thumb { background: var(--amber); }
+    .slider-track.mode-CON .slider-thumb { background: var(--green); }
+
+    .btn-cancel-confirm {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-cancel-confirm:hover {
+      background: var(--surface-soft);
+      color: var(--text);
+    }
+
+    /* TOAST */
     .toast {
       position: fixed;
       top: 16px;
       left: 50%;
-      transform: translateX(-50%);
-      background: #0f172a;
+      transform: translateX(-50%) translateY(-6px);
+      background: var(--text);
       color: #fff;
-      padding: 10px 16px;
-      border-radius: 12px;
+      padding: 10px 18px;
+      border-radius: 999px;
       font-size: 0.78rem;
-      font-weight: 700;
+      font-weight: 600;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s;
+      transition: opacity 0.22s, transform 0.22s;
       z-index: 999;
+      box-shadow: var(--shadow-md);
+      white-space: nowrap;
     }
-    .toast.show { opacity: 1; }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
   </style>
 </head>
 <body>
 
   <div class="toast" id="toast">Salvo!</div>
 
-  <!-- TELA DE LOGIN NA PRÓPRIA PÁGINA -->
+  <!-- TELA DE LOGIN -->
   <div class="login-overlay" id="loginOverlay">
     <form class="login-card" onsubmit="fazerLogin(event)">
-      <div class="login-brand">
+      <div class="brand-stack login-brand">
         <span class="made-by">Feito por Alanderson Alves</span>
         <h1>SEORE digital</h1>
         <span class="login-subtitle">Organização dos COCs • Mediadores</span>
       </div>
-      <div class="login-icon">🔐</div>
-      <p class="login-desc">Digite sua matrícula para acessar e atualizar o andamento das suas turmas.</p>
+      <p class="login-desc">Informe sua matrícula para acessar e atualizar o andamento das suas turmas.</p>
       <input
         type="text"
         inputmode="numeric"
@@ -483,13 +685,13 @@
   <!-- PAINEL PRINCIPAL -->
   <div class="app hidden" id="appMain">
     <header>
-      <div class="brand">
+      <div class="brand-stack brand">
         <span class="made-by">Feito por Alanderson Alves</span>
         <h1>SEORE digital</h1>
         <p id="userGreeting">Bem-vindo!</p>
       </div>
       <div class="header-actions">
-        <button class="btn-top" onclick="carregarDados(true)">🔄 Atualizar</button>
+        <button class="btn-top" onclick="carregarDados(true)">↻ Atualizar</button>
         <button class="btn-top btn-logout" onclick="sair()">Sair</button>
       </div>
     </header>
@@ -510,24 +712,24 @@
     </div>
 
     <section class="card-box">
-      <div class="scope-pills" id="scopeContainer">
-        <button class="pill scope-active" data-scope="minhas" onclick="setScope('minhas')">👤 Minhas Turmas</button>
-        <button class="pill" data-scope="todas" onclick="setScope('todas')">🏫 Todas as Salas</button>
+      <div class="segmented scope-pills" id="scopeContainer">
+        <button class="pill scope-active" data-scope="minhas" onclick="setScope('minhas')">Minhas Turmas</button>
+        <button class="pill" data-scope="todas" onclick="setScope('todas')">Todas as Salas</button>
       </div>
 
-      <input type="text" id="inpBusca" class="input-clean" placeholder="🔍 Buscar turma, sala ou responsável..." oninput="renderizar()" />
+      <input type="text" id="inpBusca" class="input-clean" placeholder="Buscar turma, sala ou responsável..." oninput="renderizar()" />
 
-      <div class="day-pills">
-        <button class="pill day-active" data-dia="" onclick="setDia('')">Todos os dias</button>
+      <div class="segmented day-pills">
+        <button class="pill day-active" data-dia="" onclick="setDia('')">Todos</button>
         <button class="pill" data-dia="18/12" onclick="setDia('18/12')">18/12 • EM/Téc</button>
         <button class="pill" data-dia="21/12" onclick="setDia('21/12')">21/12 • Fund.</button>
       </div>
 
-      <div class="filter-pills">
+      <div class="segmented filter-pills">
         <button class="pill active" data-filtro="" onclick="setFiltro('')">Todas</button>
-        <button class="pill" data-filtro="EM ANDAMENTO" onclick="setFiltro('EM ANDAMENTO')">Em andamento</button>
+        <button class="pill" data-filtro="EM ANDAMENTO" onclick="setFiltro('EM ANDAMENTO')">Andamento</button>
         <button class="pill" data-filtro="CONCLUÍDO" onclick="setFiltro('CONCLUÍDO')">Concluídas</button>
-        <button class="pill" data-filtro="NÃO INICIADO" onclick="setFiltro('NÃO INICIADO')">Não iniciadas</button>
+        <button class="pill" data-filtro="NÃO INICIADO" onclick="setFiltro('NÃO INICIADO')">Pendentes</button>
       </div>
     </section>
 
@@ -536,10 +738,30 @@
     </main>
 
     <div class="note-22">
-      📅 <strong>22/12:</strong> Vistas de Provas (11h – 13h) • Confraternização Final Complexo de Realengo (14h)
+      <strong>22/12:</strong> Vistas de Provas (11h – 13h) • Confraternização Final Complexo de Realengo (14h)
     </div>
 
     <div class="sync-info" id="lastSync">Atualização automática a cada 20 segundos</div>
+  </div>
+
+  <!-- MODAL COM TRAVA DESLIZANTE -->
+  <div class="confirm-backdrop" id="confirmBackdrop" onclick="fecharConfirmacao(event)">
+    <div class="confirm-sheet" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div class="confirm-header">
+        <span class="confirm-eyebrow">Confirmação de alteração</span>
+        <div class="confirm-title" id="confirmTitle">Turma —</div>
+        <div class="confirm-sub" id="confirmSub">Alterar status para <span class="confirm-status-tag" id="confirmBadge">—</span></div>
+      </div>
+
+      <div class="slider-track" id="sliderTrack">
+        <div class="slider-fill" id="sliderFill"></div>
+        <span class="slider-label" id="sliderLabel">Deslize para confirmar</span>
+        <div class="slider-thumb" id="sliderThumb">→</div>
+      </div>
+
+      <button type="button" class="btn-cancel-confirm" onclick="fecharConfirmacao()">Cancelar</button>
+    </div>
   </div>
 
   <script>
@@ -625,7 +847,7 @@
       { turma: "906", dia: "21/12", turno: "Tarde", horario: "13h – 16h", sala: "Sala 10", resp: "Marquinhos", mediadores: ["Marquinhos"] }
     ];
 
-    let USUARIO_ATUAL = null; // { matricula, nome, isAdmin }
+    let USUARIO_ATUAL = null;
     let DADOS_PLANILHA = new Map();
     let TURMAS_MESCLADAS = [];
     let filtroStatus = "";
@@ -633,11 +855,18 @@
     let escopoVisao = "minhas";
     let intervaloSync = null;
 
+    // Estado da trava deslizante
+    let acaoPendente = null; // { turma, status }
+    let arrastando = false;
+    let startX = 0;
+    let currentOffset = 0;
+    let maxOffset = 0;
+
     function showToast(msg) {
       const t = document.getElementById("toast");
       t.innerText = msg;
       t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2200);
+      setTimeout(() => t.classList.remove("show"), 2300);
     }
 
     function fazerLogin(e) {
@@ -771,21 +1000,131 @@
         renderizar();
 
         const agora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-        document.getElementById("lastSync").innerText = `Última atualização às ${agora} • Auto a cada 20s`;
-        if (manual) showToast("✅ Sincronizado com a planilha!");
+        document.getElementById("lastSync").innerText = `Atualizado às ${agora} • Sincronização automática a cada 20s`;
+        if (manual) showToast("Sincronizado com a planilha");
       } catch (err) {
         mesclarDados();
         renderizar();
-        if (manual) showToast("⚠️ Sem resposta da planilha no momento.");
+        if (manual) showToast("Sem resposta da planilha no momento");
       }
+    }
+
+    // ===== ABRE A TRAVA DESLIZANTE ANTES DE SALVAR =====
+    function solicitarMudancaStatus(turma, novoStatus) {
+      const item = TURMAS_MESCLADAS.find(t => t.turma === turma);
+      if (!item || !podeEditar(item)) {
+        showToast("Você só pode alterar suas próprias turmas");
+        return;
+      }
+      if (item.status === novoStatus) return;
+
+      acaoPendente = { turma, status: novoStatus };
+
+      document.getElementById("confirmTitle").innerText = `Turma ${turma}`;
+      const badge = document.getElementById("confirmBadge");
+      badge.innerText = novoStatus;
+      badge.className = "confirm-status-tag " + (
+        novoStatus === "EM ANDAMENTO" ? "b-AND" :
+        novoStatus === "CONCLUÍDO" ? "b-CON" : "b-NAO"
+      );
+
+      const track = document.getElementById("sliderTrack");
+      track.className = "slider-track " + (
+        novoStatus === "EM ANDAMENTO" ? "mode-AND" :
+        novoStatus === "CONCLUÍDO" ? "mode-CON" : ""
+      );
+
+      resetarSlider();
+      document.getElementById("confirmBackdrop").classList.add("show");
+    }
+
+    function fecharConfirmacao(e) {
+      if (e && e.target !== document.getElementById("confirmBackdrop")) return;
+      document.getElementById("confirmBackdrop").classList.remove("show");
+      acaoPendente = null;
+      resetarSlider();
+    }
+
+    function resetarSlider() {
+      const thumb = document.getElementById("sliderThumb");
+      const fill = document.getElementById("sliderFill");
+      const label = document.getElementById("sliderLabel");
+      currentOffset = 0;
+      arrastando = false;
+      thumb.style.transition = "transform 0.22s ease";
+      fill.style.transition = "width 0.22s ease";
+      thumb.style.transform = "translateX(0px)";
+      thumb.innerText = "→";
+      fill.style.width = "0px";
+      label.style.opacity = "1";
+      label.innerText = "Deslize para confirmar";
+    }
+
+    function configurarSlider() {
+      const track = document.getElementById("sliderTrack");
+      const thumb = document.getElementById("sliderThumb");
+      const fill = document.getElementById("sliderFill");
+      const label = document.getElementById("sliderLabel");
+
+      function iniciar(clientX) {
+        if (!acaoPendente) return;
+        arrastando = true;
+        startX = clientX - currentOffset;
+        maxOffset = track.clientWidth - thumb.offsetWidth - 8;
+        thumb.style.transition = "none";
+        fill.style.transition = "none";
+      }
+
+      function mover(clientX) {
+        if (!arrastando) return;
+        const delta = Math.max(0, Math.min(clientX - startX, maxOffset));
+        currentOffset = delta;
+        thumb.style.transform = `translateX(${delta}px)`;
+        fill.style.width = `${delta + thumb.offsetWidth + 4}px`;
+        label.style.opacity = String(Math.max(0, 1 - delta / (maxOffset * 0.65)));
+      }
+
+      function finalizar() {
+        if (!arrastando) return;
+        arrastando = false;
+
+        if (maxOffset > 0 && currentOffset >= maxOffset * 0.88 && acaoPendente) {
+          thumb.style.transition = "transform 0.15s ease";
+          fill.style.transition = "width 0.15s ease";
+          thumb.style.transform = `translateX(${maxOffset}px)`;
+          fill.style.width = "100%";
+          thumb.innerText = "✓";
+          label.style.opacity = "1";
+          label.innerText = "Confirmado!";
+
+          const { turma, status } = acaoPendente;
+          setTimeout(() => {
+            document.getElementById("confirmBackdrop").classList.remove("show");
+            acaoPendente = null;
+            mudarStatus(turma, status);
+          }, 180);
+        } else {
+          resetarSlider();
+        }
+      }
+
+      // Mouse
+      thumb.addEventListener("mousedown", e => iniciar(e.clientX));
+      window.addEventListener("mousemove", e => mover(e.clientX));
+      window.addEventListener("mouseup", finalizar);
+
+      // Touch (celular)
+      thumb.addEventListener("touchstart", e => iniciar(e.touches[0].clientX), { passive: true });
+      window.addEventListener("touchmove", e => {
+        if (!arrastando) return;
+        mover(e.touches[0].clientX);
+      }, { passive: true });
+      window.addEventListener("touchend", finalizar);
     }
 
     async function mudarStatus(turma, novoStatus) {
       const item = TURMAS_MESCLADAS.find(t => t.turma === turma);
-      if (!item || !podeEditar(item)) {
-        showToast("🔒 Você só pode alterar suas próprias turmas.");
-        return;
-      }
+      if (!item || !podeEditar(item)) return;
 
       try {
         DADOS_PLANILHA.set(turma.toLowerCase(), {
@@ -809,10 +1148,10 @@
         const data = await res.json();
         if (data && data.ok === false) throw new Error(data.error);
 
-        showToast(`✅ ${turma}: ${novoStatus}`);
+        showToast(`${turma}: ${novoStatus}`);
         await carregarDados(false);
       } catch (err) {
-        showToast("⚠️ Erro ao atualizar na planilha.");
+        showToast("Erro ao atualizar na planilha");
       }
     }
 
@@ -827,10 +1166,10 @@
       const turmaEsc = t.turma.replace(/'/g, "\\'");
 
       const chips = [];
-      if (t.dia && t.dia !== "Extra") chips.push(`<span class="detail-chip">📅 ${t.dia}</span>`);
-      if (t.turno) chips.push(`<span class="detail-chip">🕒 ${t.turno} (${t.horario})</span>`);
-      if (t.sala) chips.push(`<span class="detail-chip">📍 ${t.sala}</span>`);
-      if (t.resp) chips.push(`<span class="detail-chip">👤 ${t.resp}</span>`);
+      if (t.dia && t.dia !== "Extra") chips.push(`<span class="detail-chip">${t.dia}</span>`);
+      if (t.turno) chips.push(`<span class="detail-chip">${t.turno} • ${t.horario}</span>`);
+      if (t.sala) chips.push(`<span class="detail-chip">${t.sala}</span>`);
+      if (t.resp) chips.push(`<span class="detail-chip">${t.resp}</span>`);
 
       return `
         <article class="turma-card ${cardCls}">
@@ -844,9 +1183,9 @@
           ${chips.length ? `<div class="details-row">${chips.join("")}</div>` : ""}
           ${t.atualizadoEm ? `<div class="meta">Atualizado em ${t.atualizadoEm}</div>` : ""}
           <div class="status-actions">
-            <button class="st-btn ${isNao ? "active-NAO" : ""}" ${editavel ? `onclick="mudarStatus('${turmaEsc}', 'NÃO INICIADO')"` : "disabled"}>Não Iniciado</button>
-            <button class="st-btn ${isAnd ? "active-AND" : ""}" ${editavel ? `onclick="mudarStatus('${turmaEsc}', 'EM ANDAMENTO')"` : "disabled"}>Em Andamento</button>
-            <button class="st-btn ${isCon ? "active-CON" : ""}" ${editavel ? `onclick="mudarStatus('${turmaEsc}', 'CONCLUÍDO')"` : "disabled"}>Concluído</button>
+            <button class="st-btn ${isNao ? "active-NAO" : ""}" ${editavel ? `onclick="solicitarMudancaStatus('${turmaEsc}', 'NÃO INICIADO')"` : "disabled"}>Não Iniciado</button>
+            <button class="st-btn ${isAnd ? "active-AND" : ""}" ${editavel ? `onclick="solicitarMudancaStatus('${turmaEsc}', 'EM ANDAMENTO')"` : "disabled"}>Em Andamento</button>
+            <button class="st-btn ${isCon ? "active-CON" : ""}" ${editavel ? `onclick="solicitarMudancaStatus('${turmaEsc}', 'CONCLUÍDO')"` : "disabled"}>Concluído</button>
           </div>
         </article>
       `;
@@ -886,11 +1225,11 @@
       }
 
       const grupos = [
-        { chave: "18/12-Manhã", titulo: "📘 18/12 — EM e Técnico • Manhã (8h – 12h)", cls: "" },
-        { chave: "18/12-Tarde", titulo: "📘 18/12 — EM e Técnico • Tarde (13h – 17h)", cls: "" },
-        { chave: "21/12-Manhã", titulo: "📗 21/12 — Fundamental • Manhã (9h – 12h)", cls: "fund" },
-        { chave: "21/12-Tarde", titulo: "📗 21/12 — Fundamental • Tarde (13h – 16h)", cls: "fund" },
-        { chave: "Extra-", titulo: "➕ Turmas Extras", cls: "" }
+        { chave: "18/12-Manhã", titulo: "18/12 — EM e Técnico • Manhã (8h – 12h)", cls: "" },
+        { chave: "18/12-Tarde", titulo: "18/12 — EM e Técnico • Tarde (13h – 17h)", cls: "" },
+        { chave: "21/12-Manhã", titulo: "21/12 — Fundamental • Manhã (9h – 12h)", cls: "fund" },
+        { chave: "21/12-Tarde", titulo: "21/12 — Fundamental • Tarde (13h – 16h)", cls: "fund" },
+        { chave: "Extra-", titulo: "Turmas Extras", cls: "" }
       ];
 
       let html = "";
@@ -901,7 +1240,7 @@
         html += `
           <div class="group-header ${g.cls}">
             <span>${g.titulo}</span>
-            <span>${itens.length} ${itens.length === 1 ? "turma" : "turmas"}</span>
+            <span class="group-count">${itens.length} ${itens.length === 1 ? "turma" : "turmas"}</span>
           </div>
           ${itens.map(renderCard).join("")}
         `;
@@ -911,6 +1250,7 @@
     }
 
     window.onload = () => {
+      configurarSlider();
       const saved = localStorage.getItem("coc_matricula");
       if (saved && MEDIADORES[saved]) {
         iniciarSessao(saved);
