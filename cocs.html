@@ -2,31 +2,37 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>SEORE digital — Acompanhamento dos COCs</title>
   <meta name="theme-color" content="#f1f5f9">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #f1f5f9;
-      --card: #ffffff;
-      --border: #e2e8f0;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
       --text: #0f172a;
       --muted: #64748b;
-      --blue: #0284c7;
-      --blue-light: #e0f2fe;
-      --green: #16a34a;
-      --green-bg: #dcfce7;
-      --green-text: #166534;
-      --amber: #f59e0b;
-      --amber-bg: #fef3c7;
-      --amber-text: #92400e;
-      --slate-bg: #e2e8f0;
-      --slate-text: #334155;
+      --accent: #0284c7;
       --indigo: #4f46e5;
+      --green: #16a34a;
+      --green-soft: #dcfce7;
+      --green-text: #14532d;
+      --amber: #f59e0b;
+      --amber-soft: #fef3c7;
+      --amber-text: #78350f;
+      --slate: #64748b;
+      --slate-soft: #e2e8f0;
+      --slate-text: #1e293b;
       --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
     body {
       background: var(--bg);
       color: var(--text);
@@ -34,23 +40,24 @@
       min-height: 100vh;
       display: flex;
       justify-content: center;
-      padding: 14px;
+      padding: 14px 12px 48px;
+      line-height: 1.4;
     }
 
     .app {
       width: 100%;
-      max-width: 640px;
+      max-width: 660px;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      padding-bottom: 44px;
     }
 
     /* CABEÇALHO */
     header {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-left: 8px solid var(--accent);
+      border-radius: 2px;
       padding: 14px 16px;
       display: flex;
       justify-content: space-between;
@@ -58,39 +65,43 @@
       gap: 10px;
       flex-wrap: wrap;
     }
-    .brand { display: flex; flex-direction: column; }
+    .brand-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
     .made-by {
       font-size: 0.64rem;
       font-weight: 600;
       color: var(--muted);
-      letter-spacing: 0.02em;
-      margin-bottom: 2px;
+      letter-spacing: 0.03em;
     }
     .brand h1 {
-      font-size: 1.15rem;
+      font-size: 1.2rem;
       font-weight: 800;
+      letter-spacing: -0.02em;
       color: var(--text);
-      line-height: 1.15;
     }
     .brand .subtitle {
-      font-size: 0.72rem;
+      font-size: 0.76rem;
       font-weight: 600;
-      color: var(--blue);
-      margin-top: 2px;
+      color: var(--accent);
+      margin-top: 1px;
     }
 
-    .btn-refresh {
-      background: var(--bg);
+    .btn-top {
+      background: var(--surface-soft);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 2px;
       padding: 8px 12px;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       cursor: pointer;
       color: var(--text);
       white-space: nowrap;
+      font-family: inherit;
     }
-    .btn-refresh:hover { border-color: var(--blue); color: var(--blue); }
+    .btn-top:hover { background: #fff; border-color: var(--accent); color: var(--accent); }
 
     /* RESUMO */
     .stats-grid {
@@ -99,85 +110,46 @@
       gap: 8px;
     }
     .stat-card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 8px;
+      border-top: 4px solid #94a3b8;
+      border-radius: 2px;
+      padding: 11px 8px;
       text-align: center;
     }
-    .stat-num { font-size: 1.3rem; font-weight: 800; line-height: 1.1; }
-    .stat-lbl { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
-    .stat-andamento .stat-num { color: #d97706; }
-    .stat-concluido .stat-num { color: var(--green); }
-    .stat-nao .stat-num { color: var(--muted); }
+    .stat-card.stat-andamento { border-top-color: var(--amber); }
+    .stat-card.stat-concluido { border-top-color: var(--green); }
+    .stat-card.stat-nao { border-top-color: var(--slate); }
 
-    /* FILTROS */
-    .card-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .input-clean {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--text);
-      outline: none;
-      font-family: inherit;
-    }
-    .input-clean:focus { border-color: var(--blue); background: #fff; }
-
-    .day-pills {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-    .filter-pills {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
-    .pill {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 8px 4px;
-      font-size: 0.7rem;
+    .stat-num {
+      font-size: 1.45rem;
       font-weight: 800;
-      color: var(--text);
-      cursor: pointer;
+      line-height: 1.1;
     }
-    .pill.active {
-      background: var(--blue);
-      border-color: var(--blue);
-      color: #fff;
+    .stat-lbl {
+      font-size: 0.64rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-top: 3px;
     }
-    .pill.day-active {
-      background: var(--indigo);
-      border-color: var(--indigo);
-      color: #fff;
-    }
+    .stat-andamento .stat-num { color: #b45309; }
+    .stat-concluido .stat-num { color: var(--green); }
+    .stat-nao .stat-num { color: var(--slate); }
 
-    /* DESTAQUE: EM ANDAMENTO */
+    /* DESTAQUE: EM ANDAMENTO AGORA */
     .live-section {
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
     .live-banner {
-      background: linear-gradient(135deg, #f59e0b, #d97706);
-      color: #fff;
-      padding: 9px 14px;
-      border-radius: 12px;
-      font-size: 0.78rem;
+      background: var(--amber);
+      color: #0f172a;
+      padding: 9px 12px;
+      border-radius: 2px;
+      font-size: 0.76rem;
       font-weight: 800;
       display: flex;
       justify-content: space-between;
@@ -185,35 +157,113 @@
       text-transform: uppercase;
       letter-spacing: 0.03em;
     }
-
-    /* LISTAGEM */
-    .list-container { display: flex; flex-direction: column; gap: 9px; }
-
-    .group-header {
-      background: linear-gradient(135deg, #0284c7, #0369a1);
-      color: #fff;
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-size: 0.78rem;
+    .live-count {
+      font-size: 0.66rem;
       font-weight: 800;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 6px;
-    }
-    .group-header.fund {
-      background: linear-gradient(135deg, #4f46e5, #3730a3);
+      background: #0f172a;
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 2px;
     }
 
-    .turma-card {
-      background: var(--card);
+    /* FILTROS */
+    .card-box {
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-left: 5px solid #94a3b8;
-      border-radius: 14px;
-      padding: 12px 14px;
+      border-radius: 2px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
+    }
+
+    .segmented {
+      display: grid;
+      gap: 4px;
+      background: var(--bg);
+      padding: 3px;
+      border: 1px solid var(--border-light);
+      border-radius: 2px;
+    }
+    .day-pills { grid-template-columns: repeat(3, 1fr); }
+    .filter-pills { grid-template-columns: repeat(4, 1fr); }
+
+    .pill {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 2px;
+      padding: 8px 4px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .pill:hover { color: var(--text); }
+    .pill.day-active {
+      background: var(--indigo);
+      color: #fff;
+    }
+    .pill.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .input-clean {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 2px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text);
+      outline: none;
+      font-family: inherit;
+    }
+    .input-clean::placeholder { color: #94a3b8; }
+    .input-clean:focus {
+      background: var(--surface);
+      border-color: var(--accent);
+    }
+
+    /* LISTAGEM */
+    .list-container { display: flex; flex-direction: column; gap: 8px; }
+
+    .group-header {
+      background: var(--text);
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 9px 12px;
+      margin-top: 8px;
+      border-radius: 2px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .group-header .group-count {
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: #0f172a;
+      background: #e2e8f0;
+      padding: 2px 8px;
+      border-radius: 2px;
+    }
+    .group-header.fund { background: var(--indigo); }
+
+    /* CARD QUADRADO COM LISTRA LATERAL LARGA */
+    .turma-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 12px solid #94a3b8;
+      border-radius: 2px;
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
     }
     .turma-card.st-EM_ANDAMENTO {
       border-left-color: var(--amber);
@@ -231,31 +281,35 @@
       gap: 8px;
       flex-wrap: wrap;
     }
-    .turma-name { font-size: 1rem; font-weight: 800; color: var(--text); }
+    .turma-name { font-size: 1.04rem; font-weight: 800; letter-spacing: -0.01em; color: var(--text); }
+
     .badge {
-      font-size: 0.66rem;
+      font-size: 0.64rem;
       font-weight: 800;
-      padding: 4px 9px;
-      border-radius: 999px;
+      padding: 4px 8px;
+      border-radius: 2px;
       text-transform: uppercase;
+      letter-spacing: 0.03em;
       white-space: nowrap;
     }
-    .b-NAO { background: var(--slate-bg); color: var(--slate-text); }
-    .b-AND { background: var(--amber-bg); color: var(--amber-text); }
-    .b-CON { background: var(--green-bg); color: var(--green-text); }
+    .b-NAO { background: var(--slate-soft); color: var(--slate-text); }
+    .b-AND { background: var(--amber-soft); color: var(--amber-text); border: 1px solid #fcd34d; }
+    .b-CON { background: var(--green-soft); color: var(--green-text); border: 1px solid #86efac; }
 
     .details-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 5px;
       font-size: 0.72rem;
       font-weight: 600;
+      color: var(--muted);
     }
     .detail-chip {
       background: rgba(15, 23, 42, 0.05);
-      padding: 3px 8px;
-      border-radius: 6px;
-      color: var(--text);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      padding: 3px 7px;
+      border-radius: 2px;
+      color: #1e293b;
     }
 
     .meta {
@@ -265,14 +319,15 @@
     }
 
     .note-22 {
-      background: #e0e7ff;
+      background: #eef2ff;
       border: 1px solid #c7d2fe;
-      color: #3730a3;
-      padding: 10px 12px;
-      border-radius: 12px;
+      border-left: 8px solid var(--indigo);
+      color: #312e81;
+      padding: 11px 13px;
+      border-radius: 2px;
       font-size: 0.76rem;
-      font-weight: 700;
-      line-height: 1.4;
+      font-weight: 600;
+      line-height: 1.45;
     }
 
     .sync-info {
@@ -280,13 +335,14 @@
       font-size: 0.68rem;
       color: var(--muted);
       font-weight: 600;
+      margin-top: 4px;
     }
 
     .empty {
-      background: var(--card);
+      background: var(--surface);
       border: 1px dashed var(--border);
-      border-radius: 14px;
-      padding: 24px;
+      border-radius: 2px;
+      padding: 26px 16px;
       text-align: center;
       font-size: 0.84rem;
       color: var(--muted);
@@ -297,19 +353,24 @@
       position: fixed;
       top: 16px;
       left: 50%;
-      transform: translateX(-50%);
-      background: #0f172a;
+      transform: translateX(-50%) translateY(-6px);
+      background: var(--text);
       color: #fff;
-      padding: 9px 15px;
-      border-radius: 12px;
-      font-size: 0.76rem;
+      padding: 10px 18px;
+      border-radius: 2px;
+      border-left: 6px solid var(--accent);
+      font-size: 0.78rem;
       font-weight: 700;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s;
+      transition: opacity 0.2s, transform 0.2s;
       z-index: 999;
+      white-space: nowrap;
     }
-    .toast.show { opacity: 1; }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
   </style>
 </head>
 <body>
@@ -318,12 +379,12 @@
 
   <div class="app">
     <header>
-      <div class="brand">
+      <div class="brand-stack brand">
         <span class="made-by">Feito por Alanderson Alves</span>
         <h1>SEORE digital</h1>
         <span class="subtitle">Acompanhamento dos COCs • Professores</span>
       </div>
-      <button class="btn-refresh" onclick="carregarDados(true)">🔄 Atualizar</button>
+      <button class="btn-top" onclick="carregarDados(true)">↻ Atualizar</button>
     </header>
 
     <div class="stats-grid">
@@ -341,29 +402,29 @@
       </div>
     </div>
 
-    <!-- DESTAQUE: ACONTECENDO AGORA -->
+    <!-- DESTAQUE: EM ANDAMENTO AGORA -->
     <section class="live-section" id="secaoAgora" style="display:none;">
       <div class="live-banner">
-        <span>⏳ Em andamento agora</span>
-        <span id="cntAgora">0</span>
+        <span>Em andamento agora</span>
+        <span class="live-count" id="cntAgora">0</span>
       </div>
       <div class="list-container" id="listaAgora"></div>
     </section>
 
     <section class="card-box">
-      <input type="text" id="inpBusca" class="input-clean" placeholder="🔍 Buscar turma, sala ou mediador(a)..." oninput="renderizar()" />
+      <input type="text" id="inpBusca" class="input-clean" placeholder="Buscar turma, sala ou mediador(a)..." oninput="renderizar()" />
 
-      <div class="day-pills">
-        <button class="pill day-active" data-dia="" onclick="setDia('')">Todos os dias</button>
+      <div class="segmented day-pills">
+        <button class="pill day-active" data-dia="" onclick="setDia('')">Todos</button>
         <button class="pill" data-dia="18/12" onclick="setDia('18/12')">18/12 • EM/Téc</button>
         <button class="pill" data-dia="21/12" onclick="setDia('21/12')">21/12 • Fund.</button>
       </div>
 
-      <div class="filter-pills">
+      <div class="segmented filter-pills">
         <button class="pill active" data-filtro="" onclick="setFiltro('')">Todas</button>
-        <button class="pill" data-filtro="EM ANDAMENTO" onclick="setFiltro('EM ANDAMENTO')">Em andamento</button>
+        <button class="pill" data-filtro="EM ANDAMENTO" onclick="setFiltro('EM ANDAMENTO')">Andamento</button>
         <button class="pill" data-filtro="CONCLUÍDO" onclick="setFiltro('CONCLUÍDO')">Concluídas</button>
-        <button class="pill" data-filtro="NÃO INICIADO" onclick="setFiltro('NÃO INICIADO')">Não iniciadas</button>
+        <button class="pill" data-filtro="NÃO INICIADO" onclick="setFiltro('NÃO INICIADO')">Pendentes</button>
       </div>
     </section>
 
@@ -372,7 +433,7 @@
     </main>
 
     <div class="note-22">
-      📅 <strong>22/12:</strong> Vistas de Provas (11h – 13h) • Confraternização Final Complexo de Realengo (14h)
+      <strong>22/12:</strong> Vistas de Provas (11h – 13h) • Confraternização Final Complexo de Realengo (14h)
     </div>
 
     <div class="sync-info" id="lastSync">Atualização automática a cada 20 segundos</div>
@@ -525,12 +586,12 @@
         renderizar();
 
         const agora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-        document.getElementById("lastSync").innerText = `Última atualização às ${agora} • Auto a cada 20s`;
-        if (manual) showToast("✅ Lista atualizada!");
+        document.getElementById("lastSync").innerText = `Atualizado às ${agora} • Sincronização automática a cada 20s`;
+        if (manual) showToast("Lista atualizada");
       } catch (err) {
         mesclarDados();
         renderizar();
-        if (manual) showToast("⚠️ Sem resposta da planilha no momento.");
+        if (manual) showToast("Sem resposta da planilha no momento");
       }
     }
 
@@ -542,10 +603,10 @@
       const badgeCls = isAnd ? "b-AND" : isCon ? "b-CON" : "b-NAO";
 
       const chips = [];
-      if (t.dia && t.dia !== "Extra") chips.push(`<span class="detail-chip">📅 ${t.dia}</span>`);
-      if (t.turno) chips.push(`<span class="detail-chip">🕒 ${t.turno} (${t.horario})</span>`);
-      if (t.sala) chips.push(`<span class="detail-chip">📍 ${t.sala}</span>`);
-      if (t.resp) chips.push(`<span class="detail-chip">👤 ${t.resp}</span>`);
+      if (t.dia && t.dia !== "Extra") chips.push(`<span class="detail-chip">${t.dia}</span>`);
+      if (t.turno) chips.push(`<span class="detail-chip">${t.turno} • ${t.horario}</span>`);
+      if (t.sala) chips.push(`<span class="detail-chip">${t.sala}</span>`);
+      if (t.resp) chips.push(`<span class="detail-chip">${t.resp}</span>`);
 
       return `
         <article class="turma-card ${cardCls}">
@@ -573,7 +634,7 @@
       document.getElementById("cntConcluido").innerText = con;
       document.getElementById("cntNao").innerText = nao;
 
-      // Bloco de destaque: Em andamento agora (esconde quando já há filtro de status/busca específico)
+      // Bloco de destaque: Em andamento agora
       const emAndamento = porDia.filter(t => t.status === "EM ANDAMENTO");
       const secaoAgora = document.getElementById("secaoAgora");
       if (emAndamento.length > 0 && !filtroStatus && !busca) {
@@ -597,11 +658,11 @@
       }
 
       const grupos = [
-        { chave: "18/12-Manhã", titulo: "📘 18/12 — EM e Técnico • Manhã (8h – 12h)", cls: "" },
-        { chave: "18/12-Tarde", titulo: "📘 18/12 — EM e Técnico • Tarde (13h – 17h)", cls: "" },
-        { chave: "21/12-Manhã", titulo: "📗 21/12 — Fundamental • Manhã (9h – 12h)", cls: "fund" },
-        { chave: "21/12-Tarde", titulo: "📗 21/12 — Fundamental • Tarde (13h – 16h)", cls: "fund" },
-        { chave: "Extra-", titulo: "➕ Turmas Extras", cls: "" }
+        { chave: "18/12-Manhã", titulo: "18/12 — EM e Técnico • Manhã (8h – 12h)", cls: "" },
+        { chave: "18/12-Tarde", titulo: "18/12 — EM e Técnico • Tarde (13h – 17h)", cls: "" },
+        { chave: "21/12-Manhã", titulo: "21/12 — Fundamental • Manhã (9h – 12h)", cls: "fund" },
+        { chave: "21/12-Tarde", titulo: "21/12 — Fundamental • Tarde (13h – 16h)", cls: "fund" },
+        { chave: "Extra-", titulo: "Turmas Extras", cls: "" }
       ];
 
       let html = "";
@@ -612,7 +673,7 @@
         html += `
           <div class="group-header ${g.cls}">
             <span>${g.titulo}</span>
-            <span>${itens.length} ${itens.length === 1 ? "turma" : "turmas"}</span>
+            <span class="group-count">${itens.length} ${itens.length === 1 ? "turma" : "turmas"}</span>
           </div>
           ${itens.map(renderCard).join("")}
         `;
