@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SEORE — Organização dos COCs</title>
+  <title>SEORE digital — Acompanhamento dos COCs</title>
   <meta name="theme-color" content="#f1f5f9">
   <style>
     :root {
@@ -22,9 +22,7 @@
       --amber-text: #92400e;
       --slate-bg: #e2e8f0;
       --slate-text: #334155;
-      --red: #dc2626;
       --indigo: #4f46e5;
-      --indigo-bg: #e0e7ff;
       --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
 
@@ -48,6 +46,7 @@
       padding-bottom: 44px;
     }
 
+    /* CABEÇALHO */
     header {
       background: var(--card);
       border: 1px solid var(--border);
@@ -57,21 +56,41 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
-    .brand h1 { font-size: 1rem; font-weight: 800; }
-    .brand p { font-size: 0.72rem; font-weight: 600; color: var(--blue); }
+    .brand { display: flex; flex-direction: column; }
+    .made-by {
+      font-size: 0.64rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      margin-bottom: 2px;
+    }
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.15;
+    }
+    .brand .subtitle {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--blue);
+      margin-top: 2px;
+    }
 
     .btn-refresh {
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 7px 11px;
-      font-size: 0.78rem;
+      padding: 8px 12px;
+      font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
       color: var(--text);
       white-space: nowrap;
     }
+    .btn-refresh:hover { border-color: var(--blue); color: var(--blue); }
 
     /* RESUMO */
     .stats-grid {
@@ -83,16 +102,16 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px;
+      padding: 10px 8px;
       text-align: center;
     }
-    .stat-num { font-size: 1.25rem; font-weight: 800; line-height: 1.1; }
-    .stat-lbl { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
+    .stat-num { font-size: 1.3rem; font-weight: 800; line-height: 1.1; }
+    .stat-lbl { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
     .stat-andamento .stat-num { color: #d97706; }
     .stat-concluido .stat-num { color: var(--green); }
     .stat-nao .stat-num { color: var(--muted); }
 
-    /* FILTROS & ADIÇÃO */
+    /* FILTROS */
     .card-box {
       background: var(--card);
       border: 1px solid var(--border);
@@ -102,7 +121,19 @@
       flex-direction: column;
       gap: 10px;
     }
-    .section-title { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: var(--muted); }
+    .input-clean {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text);
+      outline: none;
+      font-family: inherit;
+    }
+    .input-clean:focus { border-color: var(--blue); background: #fff; }
 
     .day-pills {
       display: grid;
@@ -135,35 +166,24 @@
       color: #fff;
     }
 
-    .add-row {
-      display: grid;
-      grid-template-columns: 1.2fr 1.2fr auto;
+    /* DESTAQUE: EM ANDAMENTO */
+    .live-section {
+      display: flex;
+      flex-direction: column;
       gap: 8px;
     }
-    .input-clean, .select-clean {
-      width: 100%;
-      padding: 10px 11px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--text);
-      outline: none;
-      font-family: inherit;
-    }
-    .input-clean:focus, .select-clean:focus { border-color: var(--blue); background: #fff; }
-
-    .btn-add {
-      background: var(--blue);
+    .live-banner {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
       color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 0 14px;
-      font-size: 0.84rem;
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 0.78rem;
       font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
     }
 
     /* LISTAGEM */
@@ -174,7 +194,7 @@
       color: #fff;
       padding: 10px 14px;
       border-radius: 12px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 800;
       display: flex;
       justify-content: space-between;
@@ -195,23 +215,30 @@
       flex-direction: column;
       gap: 8px;
     }
-    .turma-card.st-EM_ANDAMENTO { border-left-color: var(--amber); background: #fffbeb; }
-    .turma-card.st-CONCLUÍDO { border-left-color: var(--green); background: #f0fdf4; }
+    .turma-card.st-EM_ANDAMENTO {
+      border-left-color: var(--amber);
+      background: #fffbeb;
+    }
+    .turma-card.st-CONCLUÍDO {
+      border-left-color: var(--green);
+      background: #f0fdf4;
+    }
 
     .card-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
-    .turma-info { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .turma-name { font-size: 1rem; font-weight: 800; }
+    .turma-name { font-size: 1rem; font-weight: 800; color: var(--text); }
     .badge {
-      font-size: 0.65rem;
+      font-size: 0.66rem;
       font-weight: 800;
-      padding: 3px 8px;
+      padding: 4px 9px;
       border-radius: 999px;
       text-transform: uppercase;
+      white-space: nowrap;
     }
     .b-NAO { background: var(--slate-bg); color: var(--slate-text); }
     .b-AND { background: var(--amber-bg); color: var(--amber-text); }
@@ -222,36 +249,20 @@
       flex-wrap: wrap;
       gap: 6px;
       font-size: 0.72rem;
-      color: var(--muted);
       font-weight: 600;
     }
     .detail-chip {
       background: rgba(15, 23, 42, 0.05);
-      padding: 3px 7px;
+      padding: 3px 8px;
       border-radius: 6px;
       color: var(--text);
     }
 
-    .meta { font-size: 0.68rem; color: var(--muted); }
-
-    .status-actions {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-    .st-btn {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 7px 4px;
-      font-size: 0.66rem;
-      font-weight: 800;
+    .meta {
+      font-size: 0.68rem;
       color: var(--muted);
-      cursor: pointer;
+      font-weight: 500;
     }
-    .st-btn.active-NAO { background: var(--slate-bg); border-color: #94a3b8; color: var(--slate-text); }
-    .st-btn.active-AND { background: var(--amber-bg); border-color: var(--amber); color: var(--amber-text); }
-    .st-btn.active-CON { background: var(--green-bg); border-color: var(--green); color: var(--green-text); }
 
     .note-22 {
       background: #e0e7ff;
@@ -262,6 +273,13 @@
       font-size: 0.76rem;
       font-weight: 700;
       line-height: 1.4;
+    }
+
+    .sync-info {
+      text-align: center;
+      font-size: 0.68rem;
+      color: var(--muted);
+      font-weight: 600;
     }
 
     .empty {
@@ -282,9 +300,9 @@
       transform: translateX(-50%);
       background: #0f172a;
       color: #fff;
-      padding: 10px 16px;
+      padding: 9px 15px;
       border-radius: 12px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       opacity: 0;
       pointer-events: none;
@@ -292,22 +310,18 @@
       z-index: 999;
     }
     .toast.show { opacity: 1; }
-
-    @media (max-width: 460px) {
-      .add-row { grid-template-columns: 1fr 1fr; }
-      .btn-add { grid-column: span 2; padding: 10px; }
-    }
   </style>
 </head>
 <body>
 
-  <div class="toast" id="toast">Salvo!</div>
+  <div class="toast" id="toast">Atualizado!</div>
 
   <div class="app">
     <header>
       <div class="brand">
-        <h1>📋 Organização dos COCs</h1>
-        <p>Ensino Médio/Técnico (18/12) & Fundamental (21/12)</p>
+        <span class="made-by">Feito por Alanderson Alves</span>
+        <h1>SEORE digital</h1>
+        <span class="subtitle">Acompanhamento dos COCs • Professores</span>
       </div>
       <button class="btn-refresh" onclick="carregarDados(true)">🔄 Atualizar</button>
     </header>
@@ -327,8 +341,17 @@
       </div>
     </div>
 
+    <!-- DESTAQUE: ACONTECENDO AGORA -->
+    <section class="live-section" id="secaoAgora" style="display:none;">
+      <div class="live-banner">
+        <span>⏳ Em andamento agora</span>
+        <span id="cntAgora">0</span>
+      </div>
+      <div class="list-container" id="listaAgora"></div>
+    </section>
+
     <section class="card-box">
-      <input type="text" id="inpBusca" class="input-clean" placeholder="🔍 Buscar turma, sala ou responsável..." oninput="renderizar()" />
+      <input type="text" id="inpBusca" class="input-clean" placeholder="🔍 Buscar turma, sala ou mediador(a)..." oninput="renderizar()" />
 
       <div class="day-pills">
         <button class="pill day-active" data-dia="" onclick="setDia('')">Todos os dias</button>
@@ -345,96 +368,84 @@
     </section>
 
     <main class="list-container" id="listaTurmas">
-      <div class="empty">Carregando status da planilha...</div>
+      <div class="empty">Carregando status dos conselhos...</div>
     </main>
 
     <div class="note-22">
       📅 <strong>22/12:</strong> Vistas de Provas (11h – 13h) • Confraternização Final Complexo de Realengo (14h)
     </div>
 
-    <section class="card-box">
-      <div class="section-title">➕ Adicionar ou Atualizar Turma Extra</div>
-      <div class="add-row">
-        <input type="text" id="inpTurma" class="input-clean" placeholder="Ex: 601, 1103" />
-        <select id="selStatus" class="select-clean">
-          <option value="NÃO INICIADO">NÃO INICIADO</option>
-          <option value="EM ANDAMENTO">EM ANDAMENTO</option>
-          <option value="CONCLUÍDO">CONCLUÍDO</option>
-        </select>
-        <button class="btn-add" id="btnSalvar" onclick="adicionarTurma()">Salvar</button>
-      </div>
-    </section>
+    <div class="sync-info" id="lastSync">Atualização automática a cada 20 segundos</div>
   </div>
 
   <script>
     const API_COC_URL = "https://script.google.com/macros/s/AKfycbwHtmChzAH6vCODxH4xxttd7fP8Cj97xoi93iKjLfSQAqUmfiX1aIG3SgnRU1PIClIr/exec";
 
-    // BASE PRÉ-CADASTRADA DAS DUAS TABELAS
     const TURMAS_BASE = [
       // === 18/12 — ENSINO MÉDIO E TÉCNICO — MANHÃ (8h - 12h) ===
-      { turma: "1101", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 4", resp: "Ana Cristina / Vivian (10h)", etapa: "Ensino Médio e Técnico" },
-      { turma: "1103", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 4", resp: "Ana Cristina / Vivian (10h)", etapa: "Ensino Médio e Técnico" },
-      { turma: "1105", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 4", resp: "Ana Cristina / Vivian (10h)", etapa: "Ensino Médio e Técnico" },
-      { turma: "1107", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 4", resp: "Ana Cristina / Vivian (10h)", etapa: "Ensino Médio e Técnico" },
+      { turma: "1101", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 4", resp: "Ana Cristina / Vivian (10h)" },
+      { turma: "1103", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 4", resp: "Ana Cristina / Vivian (10h)" },
+      { turma: "1105", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 4", resp: "Ana Cristina / Vivian (10h)" },
+      { turma: "1107", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 4", resp: "Ana Cristina / Vivian (10h)" },
 
-      { turma: "1201", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 5", resp: "Rita", etapa: "Ensino Médio e Técnico" },
-      { turma: "1203", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 5", resp: "Rita", etapa: "Ensino Médio e Técnico" },
-      { turma: "1205", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 5", resp: "Rita", etapa: "Ensino Médio e Técnico" },
-      { turma: "1207", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 5", resp: "Rita", etapa: "Ensino Médio e Técnico" },
+      { turma: "1201", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 5", resp: "Rita" },
+      { turma: "1203", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 5", resp: "Rita" },
+      { turma: "1205", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 5", resp: "Rita" },
+      { turma: "1207", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 5", resp: "Rita" },
 
-      { turma: "1301", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 6", resp: "Marquinhos", etapa: "Ensino Médio e Técnico" },
-      { turma: "1303", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 6", resp: "Marquinhos", etapa: "Ensino Médio e Técnico" },
-      { turma: "1305", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 6", resp: "Marquinhos", etapa: "Ensino Médio e Técnico" },
-      { turma: "1307", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 6", resp: "Marquinhos", etapa: "Ensino Médio e Técnico" },
-      { turma: "1309", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 6", resp: "Marquinhos", etapa: "Ensino Médio e Técnico" },
-      { turma: "2302", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 6", resp: "Marquinhos", etapa: "Ensino Médio e Técnico" },
+      { turma: "1301", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 6", resp: "Marquinhos" },
+      { turma: "1303", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 6", resp: "Marquinhos" },
+      { turma: "1305", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 6", resp: "Marquinhos" },
+      { turma: "1307", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 6", resp: "Marquinhos" },
+      { turma: "1309", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 6", resp: "Marquinhos" },
+      { turma: "2302", dia: "18/12", turno: "Manhã", horario: "8h – 12h", sala: "Sala 6", resp: "Marquinhos" },
 
       // === 18/12 — ENSINO MÉDIO E TÉCNICO — TARDE (13h - 17h) ===
-      { turma: "2102", dia: "18/12", turno: "Tarde", horario: "13h – 17h", sala: "Sala 4", resp: "Ana Cristina / Marquinhos", etapa: "Ensino Médio e Técnico" },
-      { turma: "2104", dia: "18/12", turno: "Tarde", horario: "13h – 17h", sala: "Sala 4", resp: "Ana Cristina / Marquinhos", etapa: "Ensino Médio e Técnico" },
-      { turma: "2106", dia: "18/12", turno: "Tarde", horario: "13h – 17h", sala: "Sala 4", resp: "Ana Cristina / Marquinhos", etapa: "Ensino Médio e Técnico" },
-      { turma: "2108", dia: "18/12", turno: "Tarde", horario: "13h – 17h", sala: "Sala 4", resp: "Ana Cristina / Marquinhos", etapa: "Ensino Médio e Técnico" },
+      { turma: "2102", dia: "18/12", turno: "Tarde", horario: "13h – 17h", sala: "Sala 4", resp: "Ana Cristina / Marquinhos" },
+      { turma: "2104", dia: "18/12", turno: "Tarde", horario: "13h – 17h", sala: "Sala 4", resp: "Ana Cristina / Marquinhos" },
+      { turma: "2106", dia: "18/12", turno: "Tarde", horario: "13h – 17h", sala: "Sala 4", resp: "Ana Cristina / Marquinhos" },
+      { turma: "2108", dia: "18/12", turno: "Tarde", horario: "13h – 17h", sala: "Sala 4", resp: "Ana Cristina / Marquinhos" },
 
-      { turma: "2202", dia: "18/12", turno: "Tarde", horario: "13h – 17h", sala: "Sala 5", resp: "Rita", etapa: "Ensino Médio e Técnico" },
-      { turma: "2204", dia: "18/12", turno: "Tarde", horario: "13h – 17h", sala: "Sala 5", resp: "Rita", etapa: "Ensino Médio e Técnico" },
-      { turma: "2206", dia: "18/12", turno: "Tarde", horario: "13h – 17h", sala: "Sala 5", resp: "Rita", etapa: "Ensino Médio e Técnico" },
+      { turma: "2202", dia: "18/12", turno: "Tarde", horario: "13h – 17h", sala: "Sala 5", resp: "Rita" },
+      { turma: "2204", dia: "18/12", turno: "Tarde", horario: "13h – 17h", sala: "Sala 5", resp: "Rita" },
+      { turma: "2206", dia: "18/12", turno: "Tarde", horario: "13h – 17h", sala: "Sala 5", resp: "Rita" },
 
-      { turma: "IM 1209", dia: "18/12", turno: "Tarde", horario: "13h – 17h", sala: "Sala 10", resp: "Vivian", etapa: "Ensino Médio e Técnico" },
-      { turma: "AD 1311", dia: "18/12", turno: "Tarde", horario: "13h – 17h", sala: "Sala 10", resp: "Vivian", etapa: "Ensino Médio e Técnico" },
-      { turma: "AD 2110", dia: "18/12", turno: "Tarde", horario: "13h – 17h", sala: "Sala 10", resp: "Vivian", etapa: "Ensino Médio e Técnico" },
-      { turma: "IM 2112", dia: "18/12", turno: "Tarde", horario: "13h – 17h", sala: "Sala 10", resp: "Vivian", etapa: "Ensino Médio e Técnico" },
-      { turma: "AD 2208", dia: "18/12", turno: "Tarde", horario: "13h – 17h", sala: "Sala 10", resp: "Vivian", etapa: "Ensino Médio e Técnico" },
-      { turma: "IM 2306", dia: "18/12", turno: "Tarde", horario: "13h – 17h", sala: "Sala 10", resp: "Vivian", etapa: "Ensino Médio e Técnico" },
+      { turma: "IM 1209", dia: "18/12", turno: "Tarde", horario: "13h – 17h", sala: "Sala 10", resp: "Vivian" },
+      { turma: "AD 1311", dia: "18/12", turno: "Tarde", horario: "13h – 17h", sala: "Sala 10", resp: "Vivian" },
+      { turma: "AD 2110", dia: "18/12", turno: "Tarde", horario: "13h – 17h", sala: "Sala 10", resp: "Vivian" },
+      { turma: "IM 2112", dia: "18/12", turno: "Tarde", horario: "13h – 17h", sala: "Sala 10", resp: "Vivian" },
+      { turma: "AD 2208", dia: "18/12", turno: "Tarde", horario: "13h – 17h", sala: "Sala 10", resp: "Vivian" },
+      { turma: "IM 2306", dia: "18/12", turno: "Tarde", horario: "13h – 17h", sala: "Sala 10", resp: "Vivian" },
 
       // === 21/12 — FUNDAMENTAL — MANHÃ (9h - 12h) ===
-      { turma: "601", dia: "21/12", turno: "Manhã", horario: "9h – 12h", sala: "Sala 4", resp: "Vivian", etapa: "Ensino Fundamental" },
-      { turma: "603", dia: "21/12", turno: "Manhã", horario: "9h – 12h", sala: "Sala 4", resp: "Vivian", etapa: "Ensino Fundamental" },
+      { turma: "601", dia: "21/12", turno: "Manhã", horario: "9h – 12h", sala: "Sala 4", resp: "Vivian" },
+      { turma: "603", dia: "21/12", turno: "Manhã", horario: "9h – 12h", sala: "Sala 4", resp: "Vivian" },
 
-      { turma: "701", dia: "21/12", turno: "Manhã", horario: "9h – 12h", sala: "Sala 5", resp: "Márcia Mofacto", etapa: "Ensino Fundamental" },
-      { turma: "703", dia: "21/12", turno: "Manhã", horario: "9h – 12h", sala: "Sala 5", resp: "Márcia Mofacto", etapa: "Ensino Fundamental" },
-      { turma: "705", dia: "21/12", turno: "Manhã", horario: "9h – 12h", sala: "Sala 5", resp: "Márcia Mofacto", etapa: "Ensino Fundamental" },
+      { turma: "701", dia: "21/12", turno: "Manhã", horario: "9h – 12h", sala: "Sala 5", resp: "Márcia Mofacto" },
+      { turma: "703", dia: "21/12", turno: "Manhã", horario: "9h – 12h", sala: "Sala 5", resp: "Márcia Mofacto" },
+      { turma: "705", dia: "21/12", turno: "Manhã", horario: "9h – 12h", sala: "Sala 5", resp: "Márcia Mofacto" },
 
-      { turma: "801", dia: "21/12", turno: "Manhã", horario: "9h – 12h", sala: "Sala 6", resp: "Rita", etapa: "Ensino Fundamental" },
-      { turma: "803", dia: "21/12", turno: "Manhã", horario: "9h – 12h", sala: "Sala 6", resp: "Rita", etapa: "Ensino Fundamental" },
-      { turma: "805", dia: "21/12", turno: "Manhã", horario: "9h – 12h", sala: "Sala 6", resp: "Rita", etapa: "Ensino Fundamental" },
+      { turma: "801", dia: "21/12", turno: "Manhã", horario: "9h – 12h", sala: "Sala 6", resp: "Rita" },
+      { turma: "803", dia: "21/12", turno: "Manhã", horario: "9h – 12h", sala: "Sala 6", resp: "Rita" },
+      { turma: "805", dia: "21/12", turno: "Manhã", horario: "9h – 12h", sala: "Sala 6", resp: "Rita" },
 
-      { turma: "901", dia: "21/12", turno: "Manhã", horario: "9h – 12h", sala: "Sala 10", resp: "Marquinhos", etapa: "Ensino Fundamental" },
-      { turma: "903", dia: "21/12", turno: "Manhã", horario: "9h – 12h", sala: "Sala 10", resp: "Marquinhos", etapa: "Ensino Fundamental" },
+      { turma: "901", dia: "21/12", turno: "Manhã", horario: "9h – 12h", sala: "Sala 10", resp: "Marquinhos" },
+      { turma: "903", dia: "21/12", turno: "Manhã", horario: "9h – 12h", sala: "Sala 10", resp: "Marquinhos" },
 
       // === 21/12 — FUNDAMENTAL — TARDE (13h - 16h) ===
-      { turma: "602", dia: "21/12", turno: "Tarde", horario: "13h – 16h", sala: "Sala 4", resp: "Vivian", etapa: "Ensino Fundamental" },
-      { turma: "604", dia: "21/12", turno: "Tarde", horario: "13h – 16h", sala: "Sala 4", resp: "Vivian", etapa: "Ensino Fundamental" },
-      { turma: "606", dia: "21/12", turno: "Tarde", horario: "13h – 16h", sala: "Sala 4", resp: "Vivian", etapa: "Ensino Fundamental" },
+      { turma: "602", dia: "21/12", turno: "Tarde", horario: "13h – 16h", sala: "Sala 4", resp: "Vivian" },
+      { turma: "604", dia: "21/12", turno: "Tarde", horario: "13h – 16h", sala: "Sala 4", resp: "Vivian" },
+      { turma: "606", dia: "21/12", turno: "Tarde", horario: "13h – 16h", sala: "Sala 4", resp: "Vivian" },
 
-      { turma: "702", dia: "21/12", turno: "Tarde", horario: "13h – 16h", sala: "Sala 5", resp: "Márcia Mofacto", etapa: "Ensino Fundamental" },
-      { turma: "704", dia: "21/12", turno: "Tarde", horario: "13h – 16h", sala: "Sala 5", resp: "Márcia Mofacto", etapa: "Ensino Fundamental" },
+      { turma: "702", dia: "21/12", turno: "Tarde", horario: "13h – 16h", sala: "Sala 5", resp: "Márcia Mofacto" },
+      { turma: "704", dia: "21/12", turno: "Tarde", horario: "13h – 16h", sala: "Sala 5", resp: "Márcia Mofacto" },
 
-      { turma: "802", dia: "21/12", turno: "Tarde", horario: "13h – 16h", sala: "Sala 6", resp: "Rita", etapa: "Ensino Fundamental" },
-      { turma: "804", dia: "21/12", turno: "Tarde", horario: "13h – 16h", sala: "Sala 6", resp: "Rita", etapa: "Ensino Fundamental" },
+      { turma: "802", dia: "21/12", turno: "Tarde", horario: "13h – 16h", sala: "Sala 6", resp: "Rita" },
+      { turma: "804", dia: "21/12", turno: "Tarde", horario: "13h – 16h", sala: "Sala 6", resp: "Rita" },
 
-      { turma: "902", dia: "21/12", turno: "Tarde", horario: "13h – 16h", sala: "Sala 10", resp: "Marquinhos", etapa: "Ensino Fundamental" },
-      { turma: "904", dia: "21/12", turno: "Tarde", horario: "13h – 16h", sala: "Sala 10", resp: "Marquinhos", etapa: "Ensino Fundamental" },
-      { turma: "906", dia: "21/12", turno: "Tarde", horario: "13h – 16h", sala: "Sala 10", resp: "Marquinhos", etapa: "Ensino Fundamental" }
+      { turma: "902", dia: "21/12", turno: "Tarde", horario: "13h – 16h", sala: "Sala 10", resp: "Marquinhos" },
+      { turma: "904", dia: "21/12", turno: "Tarde", horario: "13h – 16h", sala: "Sala 10", resp: "Marquinhos" },
+      { turma: "906", dia: "21/12", turno: "Tarde", horario: "13h – 16h", sala: "Sala 10", resp: "Marquinhos" }
     ];
 
     let DADOS_PLANILHA = new Map();
@@ -446,7 +457,7 @@
       const t = document.getElementById("toast");
       t.innerText = msg;
       t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2200);
+      setTimeout(() => t.classList.remove("show"), 2000);
     }
 
     function setFiltro(st) {
@@ -467,8 +478,7 @@
 
     function mesclarDados() {
       const lista = TURMAS_BASE.map(item => {
-        const key = item.turma.toLowerCase();
-        const salvo = DADOS_PLANILHA.get(key);
+        const salvo = DADOS_PLANILHA.get(item.turma.toLowerCase());
         return {
           ...item,
           status: salvo ? salvo.status : "NÃO INICIADO",
@@ -486,7 +496,6 @@
             horario: "",
             sala: "",
             resp: "",
-            etapa: "Turmas Extras",
             status: val.status,
             atualizadoEm: val.atualizadoEm
           });
@@ -514,7 +523,10 @@
         DADOS_PLANILHA = novoMapa;
         mesclarDados();
         renderizar();
-        if (manual) showToast("✅ Sincronizado com a planilha!");
+
+        const agora = new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        document.getElementById("lastSync").innerText = `Última atualização às ${agora} • Auto a cada 20s`;
+        if (manual) showToast("✅ Lista atualizada!");
       } catch (err) {
         mesclarDados();
         renderizar();
@@ -522,70 +534,12 @@
       }
     }
 
-    async function salvarNaPlanilha(turma, status) {
-      const res = await fetch(API_COC_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ action: "salvar", turma, status })
-      });
-      const data = await res.json();
-      if (data && data.ok === false) throw new Error(data.error);
-    }
-
-    async function adicionarTurma() {
-      const inp = document.getElementById("inpTurma");
-      const sel = document.getElementById("selStatus");
-      const btn = document.getElementById("btnSalvar");
-      const turma = inp.value.trim();
-      const status = sel.value;
-
-      if (!turma) {
-        showToast("⚠️ Digite o nome/número da turma.");
-        return;
-      }
-
-      btn.disabled = true;
-      btn.innerText = "...";
-      try {
-        await salvarNaPlanilha(turma, status);
-        inp.value = "";
-        showToast(`✅ ${turma} salva na planilha!`);
-        await carregarDados(false);
-      } catch (err) {
-        showToast("⚠️ Erro ao salvar: " + err.message);
-      } finally {
-        btn.disabled = false;
-        btn.innerText = "Salvar";
-      }
-    }
-
-    async function mudarStatus(turma, novoStatus) {
-      try {
-        // Atualização otimista imediata na tela
-        DADOS_PLANILHA.set(turma.toLowerCase(), {
-          turma,
-          status: novoStatus,
-          atualizadoEm: "Salvando..."
-        });
-        mesclarDados();
-        renderizar();
-
-        await salvarNaPlanilha(turma, novoStatus);
-        showToast(`✅ ${turma}: ${novoStatus}`);
-        await carregarDados(false);
-      } catch (err) {
-        showToast("⚠️ Erro ao atualizar na planilha.");
-      }
-    }
-
     function renderCard(t) {
       const isAnd = t.status === "EM ANDAMENTO";
       const isCon = t.status === "CONCLUÍDO";
-      const isNao = !isAnd && !isCon;
 
       const cardCls = isAnd ? "st-EM_ANDAMENTO" : isCon ? "st-CONCLUÍDO" : "";
       const badgeCls = isAnd ? "b-AND" : isCon ? "b-CON" : "b-NAO";
-      const turmaEsc = t.turma.replace(/'/g, "\\'");
 
       const chips = [];
       if (t.dia && t.dia !== "Extra") chips.push(`<span class="detail-chip">📅 ${t.dia}</span>`);
@@ -594,27 +548,19 @@
       if (t.resp) chips.push(`<span class="detail-chip">👤 ${t.resp}</span>`);
 
       return `
-        <div class="turma-card ${cardCls}">
+        <article class="turma-card ${cardCls}">
           <div class="card-top">
-            <div class="turma-info">
-              <span class="turma-name">Turma ${t.turma}</span>
-              <span class="badge ${badgeCls}">${t.status}</span>
-            </div>
+            <span class="turma-name">Turma ${t.turma}</span>
+            <span class="badge ${badgeCls}">${t.status}</span>
           </div>
           ${chips.length ? `<div class="details-row">${chips.join("")}</div>` : ""}
           ${t.atualizadoEm ? `<div class="meta">Atualizado em ${t.atualizadoEm}</div>` : ""}
-          <div class="status-actions">
-            <button class="st-btn ${isNao ? "active-NAO" : ""}" onclick="mudarStatus('${turmaEsc}', 'NÃO INICIADO')">Não Iniciado</button>
-            <button class="st-btn ${isAnd ? "active-AND" : ""}" onclick="mudarStatus('${turmaEsc}', 'EM ANDAMENTO')">Em Andamento</button>
-            <button class="st-btn ${isCon ? "active-CON" : ""}" onclick="mudarStatus('${turmaEsc}', 'CONCLUÍDO')">Concluído</button>
-          </div>
-        </div>
+        </article>
       `;
     }
 
     function renderizar() {
       const busca = document.getElementById("inpBusca").value.toLowerCase().trim();
-
       const porDia = TURMAS_MESCLADAS.filter(t => !filtroDia || t.dia === filtroDia);
 
       let and = 0, con = 0, nao = 0;
@@ -626,6 +572,17 @@
       document.getElementById("cntAndamento").innerText = and;
       document.getElementById("cntConcluido").innerText = con;
       document.getElementById("cntNao").innerText = nao;
+
+      // Bloco de destaque: Em andamento agora (esconde quando já há filtro de status/busca específico)
+      const emAndamento = porDia.filter(t => t.status === "EM ANDAMENTO");
+      const secaoAgora = document.getElementById("secaoAgora");
+      if (emAndamento.length > 0 && !filtroStatus && !busca) {
+        secaoAgora.style.display = "flex";
+        document.getElementById("cntAgora").innerText = `${emAndamento.length} ${emAndamento.length === 1 ? "turma" : "turmas"}`;
+        document.getElementById("listaAgora").innerHTML = emAndamento.map(renderCard).join("");
+      } else {
+        secaoAgora.style.display = "none";
+      }
 
       const filtradas = porDia.filter(t => {
         const matchStatus = !filtroStatus || t.status === filtroStatus;
